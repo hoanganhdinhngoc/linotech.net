@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giải Pháp Đám Mây ZStack || Linotech</title>
+    <meta name="description" content="Linotech là nhà phân phối chính thức của ZStack tại Việt Nam, cung cấp giải pháp thay thế VMware mạnh mẽ, hạ tầng đám mây và nền tảng IaaS/PaaS.">
+    <link rel="alternate" hreflang="en" href="https://linotech.net/solutions/zstack/">
+    <link rel="alternate" hreflang="vi" href="https://linotech.net/vi/solutions/zstack/">
+    <link rel="alternate" hreflang="x-default" href="https://linotech.net/solutions/zstack/">
+    <link rel="stylesheet" href="../../../common/style.css">
+    
+    <style>
+        /* --- ZSTACK PAGE SPECIFIC STYLES --- */
+        .hero {
+            height: 80vh; min-height: 500px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px; box-sizing: border-box;
+            background: radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.15), rgba(37, 99, 235, 0.1) 40%, transparent 70%);
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; letter-spacing: -1px; font-weight: 600; line-height: 1.1;}
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin-bottom: 40px; }
+
+        /* --- GLOW EFFECTS --- */
+        .glow-left { position: absolute; top: 10%; left: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(34, 197, 94, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .glow-right { position: absolute; top: 10%; right: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(37, 99, 235, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .content-relative { position: relative; z-index: 1; }
+
+        /* --- SOLUTIONS GRID --- */
+        .solutions-grid {
+            display: grid; gap: 25px; margin-top: 50px;
+        }
+        .solutions-grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .solutions-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        
+        .solution-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 40px 30px; transition: all 0.3s ease;
+            display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .solution-card:hover {
+            transform: translateY(-10px); background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary-green); box-shadow: 0 10px 30px rgba(34, 197, 94, 0.1);
+        }
+        .solution-card h3 { color: var(--text-light); font-size: 1.5rem; margin-bottom: 15px; line-height: 1.3;}
+        .solution-card p { color: var(--text-muted); font-size: 1rem; margin: 0; line-height: 1.6;}
+
+        /* --- CERTIFICATES & PARTNERSHIP --- */
+        .cert-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px;
+        }
+        .cert-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 30px; text-align: center;
+        }
+        .cert-card img {
+            max-width: 100%; height: auto; border-radius: 10px; margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .cert-card h4 { color: var(--primary-blue); font-size: 1.2rem; margin-bottom: 5px;}
+        .cert-card p { color: var(--text-muted); font-size: 0.95rem; margin: 0;}
+
+        /* --- RESELLERS LOGO GRID --- */
+        .reseller-grid {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 40px;
+        }
+        .reseller-item {
+            text-align: center; width: 220px;
+        }
+        .reseller-logo {
+            width: 220px; height: 120px; background: var(--bg-card);
+            border-radius: 20px; margin: 0 auto 15px auto; display: flex;
+            align-items: center; justify-content: center; border: 1px solid var(--border-color);
+            padding: 15px 30px; box-sizing: border-box; transition: all 0.3s ease;
+        }
+        .reseller-logo:hover {
+            border-color: var(--primary-green);
+            background: rgba(255,255,255,0.05);
+        }
+        .reseller-logo img {
+            max-width: 100%; max-height: 100%; object-fit: contain;
+        }
+        .reseller-name { font-size: 1rem; font-weight: 500; color: var(--text-light); }
+
+        /* --- CALL TO ACTION --- */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(34, 197, 94, 0.2));
+            border: 1px solid var(--primary-blue); border-radius: 30px;
+            padding: 60px 40px; text-align: center; margin-top: 80px;
+        }
+        .cta-banner h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-banner p { font-size: 1.1rem; color: #e2e8f0; max-width: 600px; margin: 0 auto 30px auto; }
+
+        @media (max-width: 992px) {
+            .solutions-grid-4, .solutions-grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .cert-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .solutions-grid-4, .solutions-grid-3 { grid-template-columns: 1fr; }
+            .cert-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THIẾT LẬP ROOT PATH (Lùi 3 cấp thư mục) -->
+    <script>window.ROOT_PATH = '../../../'; window.SITE_LANG = 'vi'; window.PAGE_PATH = 'solutions/zstack/';</script>
+
+    <div id="header-placeholder"></div>
+
+    <main style="padding-top: 80px;">
+        <!-- SEGMENT 1: HERO & ZSTACK INTRO -->
+        <section class="hero">
+            <h1>Hạ Tầng Đám Mây ZStack</h1>
+            <p>Trao quyền cho doanh nghiệp với giải pháp thay thế VMware tối ưu nhất. Khám phá nhà cung cấp điện toán đám mây doanh nghiệp hàng đầu, đáp ứng toàn diện mọi bài toán hạ tầng trung tâm dữ liệu.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#zstack-solutions" class="btn btn-outline">Khám phá Giải pháp</a>
+                <a href="#connect-section" class="btn btn-green">Trở thành Đối tác</a>
+            </div>
+        </section>
+
+        <section id="zstack-solutions" class="section-container">
+            <h2 class="section-title" style="margin-bottom: 15px;">Danh Mục Đám Mây Toàn Diện</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.15rem;">
+                ZStack cung cấp kiến trúc mạnh mẽ bao gồm Ảo hóa, Đám mây (Cloud), Container, HCI và Lưu trữ SDS, tương thích liền mạch với trải nghiệm vận hành VMware vSphere.
+            </p>
+            
+            <div class="solutions-grid solutions-grid-4">
+                <div class="solution-card">
+                    <h3>ZStack ZSphere</h3>
+                    <p>Nền tảng ảo hóa tính toán mạnh mẽ thay thế vSphere, đảm bảo khôi phục không mất dữ liệu và chuyển đổi dự phòng chỉ với một cú nhấp chuột.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>Tối ưu Chi phí</h3>
+                    <p>Tiết kiệm tới 50% Tổng Chi phí Sở hữu (TCO) so với các hãng truyền thống nhờ mô hình cấp phép vĩnh viễn linh hoạt theo CPU vật lý.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>Di trú Liền mạch</h3>
+                    <p>Công cụ di trú không cần agent (ZMigrate) tích hợp sẵn, bao phủ 100% kịch bản và chuyển đổi nhanh chóng từ hạ tầng VMware hiện hữu.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>ZStack AIOS</h3>
+                    <p>Thế hệ hạ tầng AI mới hỗ trợ gom cụm tài nguyên GPU (GPU pooling), tinh chỉnh mô hình và vận hành AI tạo sinh đa người dùng (multi-tenant).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 2: EXTENDED INTRO & PROVEN EXCELLENCE -->
+        <section class="section-container">
+            <div class="glow-left"></div>
+            <div class="content-relative">
+                <h2 class="section-title">Triển Khai Toàn Cầu &amp; Năng Lực Đã Kiểm Chứng</h2>
+                <div class="cert-grid" style="align-items: center; margin-bottom: 40px; grid-template-columns: 1fr 1fr;">
+                    <div>
+                        <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 20px;">Được Tin Dùng Bởi Hơn 5.000 Doanh Nghiệp Toàn Cầu</h3>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">
+                            Hạ tầng đám mây vững chắc của ZStack hiện diện tại hơn 30 quốc gia, phục vụ các lĩnh vực trọng yếu như chính phủ, tài chính, viễn thông và sản xuất công nghệ cao. Được thiết kế để giải quyết những bài toán doanh nghiệp phức tạp nhất, ZStack cung cấp ảo hóa mở rộng linh hoạt, nền tảng quản trị đám mây tập trung thông minh (CMP) và lưu trữ định nghĩa bằng phần mềm (SDS).
+                        </p>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">
+                            Ứng dụng ZStack giúp tổ chức đảm bảo uptime tối đa, sẵn sàng môi trường tinh gọn và bảo mật cho làn sóng AI cùng phân tích Dữ liệu lớn (Big Data), xóa bỏ hoàn toàn áp lực phụ thuộc nhà cung cấp và chi phí thuê bao đắt đỏ.
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; list-style-type: square; padding-left: 20px;">
+                            <li><strong>1.000+</strong> dự án thay thế VMware thành công.</li>
+                            <li><strong>600+</strong> dự án đồng quản trị song song với VMware.</li>
+                            <li><strong>60.000+</strong> giờ vận hành ổn định, không gián đoạn.</li>
+                        </ul>
+                    </div>
+                    <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <!-- Ảnh minh họa mạng lưới toàn cầu -->
+                        <img src="../../../cdn/images/logo-zstack-banner.jpg" alt="Mạng lưới ZStack toàn cầu" style="width: 100%; height: auto; display: block;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 2.5: USE CASES -->
+        <section class="section-container">
+            <div class="glow-right"></div>
+            <div class="content-relative">
+                <h2 class="section-title" style="margin-bottom: 15px;">Câu Chuyện Thành Công</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 1.15rem;">Các dự án triển khai thực tế chứng minh sức mạnh và hiệu quả vận hành của ZStack.</p>
+                
+                <div class="solutions-grid solutions-grid-3">
+                    <div class="solution-card" style="padding: 25px;">
+                        <img src="../../../cdn/images/saudi-arabia.webp" alt="Dự án Đô thị Thông minh" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.3rem;">Đô thị Thông minh (Ả Rập Xê Út)</h3>
+                        <p><strong>Thách thức:</strong> Xử lý lượng dữ liệu camera giám sát khổng lồ với phân tích AI theo thời gian thực.<br><br><strong>Giải pháp:</strong> Quản trị tập trung hơn 100 node máy chủ và 2.500+ camera bằng năng lực điều phối CPU/GPU hợp nhất của ZStack, giúp giảm 40% TCO.</p>
+                    </div>
+                    <div class="solution-card" style="padding: 25px;">
+                        <img src="../../../cdn/images/australia.jpg" alt="Dự án Viễn thông" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.3rem;">MSP &amp; Viễn thông (Úc)</h3>
+                        <p><strong>Thách thức:</strong> Chi phí bản quyền VMware tăng cao và quản trị hệ thống phân mảnh.<br><br><strong>Giải pháp:</strong> Di trú an toàn và liền mạch hơn 1.000 máy ảo (VM) từ VMware sang ZStack, hợp nhất quản trị cụm cloud trên nhiều thành phố gồm Melbourne, Adelaide và Sydney.</p>
+                    </div>
+                    <div class="solution-card" style="padding: 25px;">
+                        <img src="../../../cdn/images/banner-datacenter.png" alt="Dự án Trung tâm Tính toán Thông minh" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.3rem;">Tính toán Thông minh (Trung Quốc)</h3>
+                        <p><strong>Thách thức:</strong> Yêu cầu hạ tầng tính toán đa kiến trúc với độ linh hoạt cao.<br><br><strong>Giải pháp:</strong> Triển khai cụm quản trị hợp nhất hơn 2.000 GPU, hỗ trợ GPU passthrough, chia sẻ vGPU và phân chia bộ nhớ GPU siêu chính xác trên nền tảng container.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 3: PARTNERSHIP & CERTIFICATES -->
+        <section class="section-container">
+            <div class="glow-left"></div>
+            <div class="content-relative">
+                <div style="text-align: center; margin-bottom: 50px;">
+                    <p style="color: var(--primary-green); font-size: 1.1rem; font-weight: 500; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 1px;">Nhà Phân Phối Chính Thức Tại Việt Nam</p>
+                    <h2 class="section-title" style="margin: 0;">Hợp Tác Chiến Lược Linotech &amp; ZStack</h2>
+                    <p style="color: var(--text-muted); max-width: 700px; margin: 20px auto 0 auto; font-size: 1.1rem;">
+                        Là nhà phân phối chính thức, Linotech sở hữu đội ngũ chuyên gia đạt chứng chỉ quốc tế, sẵn sàng hỗ trợ kỹ thuật chuyên sâu cấp độ L2 và triển khai trọn vẹn cho doanh nghiệp Việt Nam.
+                    </p>
+                </div>
+
+                <div class="cert-grid">
+                    <div class="cert-card">
+                        <img src="../../../cdn/images/zccc-cert-hoanganh.png" alt="Chứng chỉ ZCCC" onerror="this.src='https://via.placeholder.com/600x400/090830/ffffff?text=ZCCC+Certificate'">
+                        <h4>Chuyên gia Chứng nhận ZCCC</h4>
+                        <p>Chứng chỉ Điện toán Đám mây ZStack</p>
+                    </div>
+                    <div class="cert-card">
+                        <img src="../../../cdn/images/zcct-cert-huy.jpeg" alt="Chứng chỉ ZCCT 1" onerror="this.src='https://via.placeholder.com/600x400/090830/ffffff?text=ZCCT+Certificate+1'">
+                        <h4>Chuyên gia Kỹ thuật ZCCT</h4>
+                        <p>Chuyên gia Kỹ thuật Điện toán Đám mây ZStack</p>
+                    </div>
+                    <div class="cert-card">
+                        <img src="../../../cdn/images/zcct-cert-anh.jpeg" alt="Chứng chỉ ZCCT 2" onerror="this.src='https://via.placeholder.com/600x400/090830/ffffff?text=ZCCT+Certificate+2'">
+                        <h4>Chuyên gia Kỹ thuật ZCCT</h4>
+                        <p>Chuyên gia Kỹ thuật Điện toán Đám mây ZStack</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 4: OFFICIAL RESELLERS -->
+        <section class="section-container" style="padding-top: 80px;">
+            <h3 style="font-size: 2.5rem; text-align: center; margin-bottom: 10px; font-weight: 400;">Mạng Lưới Đại Lý Ủy Quyền Tin Cậy</h3>
+            <p style="text-align: center; color: var(--text-muted); font-size: 1.1rem;">Đồng hành cùng các đối tác CNTT hàng đầu đưa giải pháp ZStack tới doanh nghiệp trong khu vực.</p>
+            
+            <div class="reseller-grid">
+                <div class="reseller-item">
+                    <div class="reseller-logo"><img src="../../../cdn/images/logo-vinastech.png" alt="Logo VinaStech"></div>
+                    <div class="reseller-name">VinaStech</div>
+                </div>
+                <div class="reseller-item">
+                    <div class="reseller-logo"><img src="../../../cdn/images/logo-cmcts.webp" alt="Logo CMC TS"></div>
+                    <div class="reseller-name">CMC TS</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 5: BE OUR RESELLER (CTA) -->
+        <section class="section-container" style="padding-top: 0;">
+            <div class="cta-banner">
+                <h2>Đồng Hành Kiến Tạo Tương Lai Hạ Tầng Cloud</h2>
+                <p>Linotech đang tích cực mở rộng mạng lưới kênh phân phối. Hãy hợp tác cùng chúng tôi với vai trò Đại lý Cấp 1 (L1 Reseller) để triển khai giải pháp đám mây ZStack linh hoạt, tối ưu chi phí cho khách hàng, với sự hậu thuẫn kỹ thuật L2 tận tâm từ Linotech.</p>
+                <a href="#connect-section" class="btn btn-green" style="padding: 18px 45px; font-size: 1.1rem;">Trở thành Đại lý &rarr;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- KÉO FORM LIÊN HỆ & FOOTER TỪ THƯ MỤC COMMON -->
+    <div id="connect-placeholder"></div>
+    <div id="footer-placeholder"></div>
+
+    <script src="../../../common/main.js"></script>
+
+</body>
+</html>

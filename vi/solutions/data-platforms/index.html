@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nền Tảng Dữ Liệu &amp; AI DTStack || Linotech</title>
+    <meta name="description" content="Linotech phân phối các giải pháp DTStack, cung cấp nền tảng Data+AI dẫn đầu ngành, ứng dụng số thông minh và hạ tầng dữ liệu đa phương thức.">
+    <link rel="alternate" hreflang="en" href="https://linotech.net/solutions/data-platforms/">
+    <link rel="alternate" hreflang="vi" href="https://linotech.net/vi/solutions/data-platforms/">
+    <link rel="alternate" hreflang="x-default" href="https://linotech.net/solutions/data-platforms/">
+    <link rel="stylesheet" href="../../../common/style.css">
+    
+    <style>
+        /* --- DTSTACK PAGE SPECIFIC STYLES --- */
+        .hero {
+            height: 80vh; min-height: 500px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px; box-sizing: border-box;
+            background: radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.15), rgba(139, 92, 246, 0.1) 40%, transparent 70%);
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; letter-spacing: -1px; font-weight: 600; line-height: 1.1;}
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin-bottom: 40px; }
+
+        /* --- GLOW EFFECTS --- */
+        .glow-left { position: absolute; top: 10%; left: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(37, 99, 235, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .glow-right { position: absolute; top: 10%; right: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(139, 92, 246, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .content-relative { position: relative; z-index: 1; }
+
+        /* --- SOLUTIONS GRID --- */
+        .solutions-grid {
+            display: grid; gap: 25px; margin-top: 50px;
+        }
+        .solutions-grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .solutions-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .solutions-grid-2 { grid-template-columns: repeat(2, 1fr); } /* Mới thêm cho Use Cases 2x2 */
+        
+        .solution-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 40px 30px; transition: all 0.3s ease;
+            display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .solution-card:hover {
+            transform: translateY(-10px); background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary-blue); box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+        }
+        .solution-card h3 { color: var(--text-light); font-size: 1.5rem; margin-bottom: 15px; line-height: 1.3;}
+        .solution-card p { color: var(--text-muted); font-size: 1rem; margin: 0; line-height: 1.6;}
+        .solution-card img.use-case-img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
+
+        /* --- CERTIFICATES & PARTNERSHIP --- */
+        .cert-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px;
+        }
+        .cert-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 30px; text-align: center;
+        }
+        .cert-card img {
+            max-width: 100%; height: auto; border-radius: 10px; margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .cert-card h4 { color: var(--primary-blue); font-size: 1.2rem; margin-bottom: 5px;}
+        .cert-card p { color: var(--text-muted); font-size: 0.95rem; margin: 0;}
+
+        /* --- RESELLERS LOGO GRID --- */
+        .reseller-grid {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 40px;
+        }
+        .reseller-item {
+            text-align: center; width: 220px;
+        }
+        .reseller-logo {
+            width: 220px; height: 120px; background: var(--bg-card);
+            border-radius: 20px; margin: 0 auto 15px auto; display: flex;
+            align-items: center; justify-content: center; border: 1px solid var(--border-color);
+            padding: 15px 30px; box-sizing: border-box; transition: all 0.3s ease;
+        }
+        .reseller-logo:hover {
+            border-color: var(--primary-blue);
+            background: rgba(255,255,255,0.05);
+        }
+        .reseller-logo img {
+            max-width: 100%; max-height: 100%; object-fit: contain;
+        }
+        .reseller-name { font-size: 1rem; font-weight: 500; color: var(--text-light); }
+
+        /* --- CALL TO ACTION --- */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(139, 92, 246, 0.2));
+            border: 1px solid var(--primary-blue); border-radius: 30px;
+            padding: 60px 40px; text-align: center; margin-top: 80px;
+        }
+        .cta-banner h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-banner p { font-size: 1.1rem; color: #e2e8f0; max-width: 600px; margin: 0 auto 30px auto; }
+
+        @media (max-width: 992px) {
+            .solutions-grid-4, .solutions-grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .cert-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .cert-grid { grid-template-columns: 1fr; }
+            
+            /* Thu gọn khoảng cách và padding trên điện thoại để tối ưu chiều dọc */
+            .solutions-grid { gap: 15px; margin-top: 30px; }
+            .solutions-grid-4, .solutions-grid-3, .solutions-grid-2 { grid-template-columns: 1fr; }
+            .solution-card { padding: 25px 20px; }
+            .solution-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+            .solution-card p { font-size: 0.95rem; }
+            .solution-card img.use-case-img { height: 160px; margin-bottom: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THIẾT LẬP ROOT PATH (Lùi 3 cấp thư mục) -->
+    <script>window.ROOT_PATH = '../../../'; window.SITE_LANG = 'vi'; window.PAGE_PATH = 'solutions/data-platforms/';</script>
+
+    <div id="header-placeholder"></div>
+
+    <main style="padding-top: 80px;">
+        <!-- SEGMENT 1: HERO & DTSTACK INTRO -->
+        <section class="hero">
+            <h1>Năng Suất Dữ Liệu + AI</h1>
+            <p>Trao quyền cho doanh nghiệp với DTStack — công ty nền tảng Dữ liệu &amp; AI hàng đầu cung cấp toàn diện các ứng dụng số thông minh và hạ tầng dữ liệu hiện đại.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#dtstack-solutions" class="btn btn-outline">Khám phá Năng lực</a>
+                <a href="#connect-section" class="btn btn-green">Yêu cầu Demo</a>
+            </div>
+        </section>
+
+        <!-- SEGMENT 2: FEATURES & VISUALS -->
+        <section id="dtstack-solutions" class="section-container">
+            <h2 class="section-title" style="margin-bottom: 15px;">Hạ Tầng Số Thông Minh</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.15rem;">
+                DTStack tập trung vào trí tuệ không gian, trí tuệ dữ liệu và hạ tầng dữ liệu vững chắc để xóa bỏ phân mảnh dữ liệu và tăng tốc chuyển đổi AI.
+            </p>
+            
+            <div class="solutions-grid solutions-grid-4">
+                <div class="solution-card">
+                    <h3>Nền tảng Dữ liệu Đa phương thức</h3>
+                    <p>Tích hợp dữ liệu có cấu trúc và phi cấu trúc, ứng dụng lưu trữ phân tán và công nghệ AI để liên kết chéo đa phương thức, trích xuất đặc trưng và bảo vệ quyền riêng tư.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>Nền tảng Dữ liệu Tinh gọn</h3>
+                    <p>Hỗ trợ các kiến trúc MPP như StarRocks và Doris. Tài nguyên tính toán và lưu trữ mở rộng độc lập giúp tối ưu hóa linh hoạt và hiệu quả vượt trội.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>AIWorks (Nền tảng Agent)</h3>
+                    <p>Cung cấp cho doanh nghiệp năng lực phát triển AI Agent an toàn, kiểm soát được và mở rộng linh hoạt, hỗ trợ xây dựng trực quan và đa mô hình khi triển khai nội bộ.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>AIMetrics (Phân tích Ứng dụng AI)</h3>
+                    <p>Trung tâm ra quyết định thông minh lấy chỉ số làm trọng tâm, hỗ trợ xuyên suốt với truy vết nguồn gốc chỉ số và phân tích nguyên nhân gốc rễ, loại bỏ quyết định cảm tính.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 3: PROBLEMS SOLVED & STRENGTHS -->
+        <section class="section-container">
+            <div class="glow-left"></div>
+            <div class="content-relative">
+                <h2 class="section-title">Thế Mạnh Dẫn Đầu Ngành &amp; Dấu Ấn Toàn Cầu</h2>
+                <div class="cert-grid" style="align-items: center; margin-bottom: 40px; grid-template-columns: 1fr 1fr;">
+                    <div>
+                        <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 20px;">Được Tin Dùng Bởi Hơn 5.000 Doanh Nghiệp Toàn Cầu</h3>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; text-align: justify;">
+                            DTStack giải quyết các bài toán quản trị dữ liệu phức tạp thông qua khung tuân thủ thống nhất tích hợp phân loại dữ liệu, che giấu (masking), mã hóa và kiểm soát truy cập chi tiết. Điều này loại bỏ gánh nặng tích hợp dữ liệu không đồng nhất mà vẫn đảm bảo vận hành an toàn.
+                        </p>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; text-align: justify;">
+                            Khả năng triển khai đa đám mây co giãn linh hoạt giúp khắc phục sự bất ổn của hạ tầng mạng nhờ hỗ trợ đồng bộ AWS, Azure và GCP để mở rộng toàn cầu nhanh chóng.
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; list-style-type: square; padding-left: 20px; text-align: justify;">
+                            <li><strong>Doanh nghiệp "Người khổng lồ nhỏ" cấp Quốc gia</strong> (Chuyên sâu, Tinh gọn, Độc đáo, Đổi mới) &amp; đạt chuẩn CMMI Cấp độ 5.</li>
+                            <li><strong>200+</strong> bằng sáng chế phát minh và bản quyền phần mềm.</li>
+                            <li><strong>Quy mô Toàn cầu:</strong> Phủ sóng hơn 50 ngành nghề, phục vụ các tập đoàn Fortune Global 500 và Fortune China 500.</li>
+                        </ul>
+                    </div>
+                    <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <img src="../../../cdn/images/dtstack-intro.png" alt="Năng lực Nền tảng DTStack" style="width: 100%; height: auto; display: block;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 3.5: DATA+AI BUSINESS LANDSCAPE (NEW) -->
+        <section class="section-container">
+            <div class="glow-right"></div>
+            <div class="content-relative">
+                <h2 class="section-title">Bức Tranh Tổng Thể Data+AI</h2>
+                <div class="cert-grid" style="align-items: center; margin-bottom: 40px; grid-template-columns: 1fr 1fr; gap: 40px;">
+                    <!-- Ảnh Landscape bên trái -->
+                    <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <img src="../../../cdn/images/data-ai-business-landscape.png" alt="Bức tranh Tổng thể Data+AI" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <!-- Nội dung phân tích bên phải -->
+                    <div>
+                        <h3 style="font-size: 2rem; color: #22c55e; margin-bottom: 20px;">
+                            Kiến trúc Data Middle Platform được thiết kế để thúc đẩy kết nối dữ liệu toàn diện và khai thác giá trị tối đa.
+                        </h3>
+                        <ul style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; list-style-type: square; padding-left: 20px; text-align: justify;">
+                            <li><strong>Nền tảng Tính toán &amp; Lưu trữ:</strong> Tận dụng các engine phân tán như Hadoop, Kafka, Flink và Spark để thu thập, xử lý dữ liệu đa điểm chạm toàn diện.</li>
+                            <li><strong>Nền tảng Phát triển Dữ liệu:</strong> Cung cấp công cụ phát triển tác vụ offline, thời gian thực và thuật toán, giúp xử lý và khai phá dữ liệu hiệu quả.</li>
+                            <li><strong>Nền tảng Tài sản Dữ liệu:</strong> Đảm bảo chất lượng dữ liệu, chuẩn hóa mô hình dữ liệu và quản lý siêu dữ liệu (metadata), phả hệ dữ liệu (lineage) cùng phân quyền người dùng.</li>
+                            <li><strong>Nền tảng Dịch vụ Dữ liệu:</strong> Tạo ra giá trị thực tiễn qua dịch vụ API, hệ thống gắn nhãn (tag factory) và công cụ trực quan hóa phục vụ tiếp thị chính xác và vận hành thông minh.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 4: USE CASES (Chuyển sang 2x2 Layout) -->
+        <section class="section-container">
+            <div class="glow-left" style="width: 70%;height: 67%;"></div>
+            <div class="content-relative">
+                <h2 class="section-title" style="margin-bottom: 15px;">Ứng Dụng Thực Tiễn Chuyển Đổi Ngành</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 1.15rem;">Những câu chuyện triển khai thực tế chứng minh khả năng giải phóng giá trị dữ liệu của DTStack trên đa lĩnh vực.</p>
+                
+                <div class="solutions-grid solutions-grid-2">
+                    <div class="solution-card">
+                        <img src="../../../cdn/images/advance-manufacturing.jpg" alt="Ứng dụng trong Sản xuất Tiên tiến" class="use-case-img">
+                        <h3>Sản xuất Tiên tiến</h3>
+                        <p><strong>Thách thức:</strong> Cơ cấu tổ chức phức tạp đòi hỏi góc nhìn phân tích đa chiều.<br><br><strong>Giải pháp:</strong> Xây dựng kiến trúc Data Middle Platform cấp tập đoàn để hợp nhất dữ liệu, chuẩn hóa quản trị và giám sát toàn diện sức khỏe thiết bị cùng hiệu suất nhân sự. Được tin dùng bởi các tập đoàn hàng đầu như FAW Group và Geely.</p>
+                    </div>
+                    <div class="solution-card">
+                        <img src="../../../cdn/images/real-estate.jpg" alt="Ứng dụng trong Bất động sản" class="use-case-img">
+                        <h3>Bất động sản</h3>
+                        <p><strong>Thách thức:</strong> Dữ liệu phân tán rời rạc giữa các hệ thống quản lý dự án, bán hàng và tiếp thị.<br><br><strong>Giải pháp:</strong> Thiết lập nền tảng dữ liệu lấy khách hàng làm trung tâm, hợp nhất dữ liệu trực tuyến và ngoại tuyến để phác họa chân dung khách hàng và môi giới chính xác. Hỗ trợ tiếp thị mục tiêu, tối ưu chi phí và nâng cao hiệu quả cho các chủ đầu tư lớn như Greentown Group và R&amp;F Properties.</p>
+                    </div>
+                    <div class="solution-card">
+                        <img src="../../../cdn/images/finance-industry.jpg" alt="Ứng dụng trong Tài chính - Ngân hàng" class="use-case-img">
+                        <h3>Ngành Tài chính</h3>
+                        <p><strong>Thách thức:</strong> Nhận diện rủi ro kịp thời và tuân thủ nghiêm ngặt quy định pháp lý.<br><br><strong>Giải pháp:</strong> Triển khai hệ thống kiểm soát rủi ro thông minh chống gian lận giao dịch và giám sát sau vay. Xây dựng kho dữ liệu chuyên đề đáp ứng báo cáo tuân thủ và tài sản dữ liệu cho các định chế như Ping An và China CITIC Bank.</p>
+                    </div>
+                    <div class="solution-card">
+                        <img src="../../../cdn/images/university-research.jpg" alt="Ứng dụng trong Đại học &amp; Nghiên cứu" class="use-case-img">
+                        <h3>Đại học &amp; Nghiên cứu</h3>
+                        <p><strong>Thách thức:</strong> Quản lý khối lượng dữ liệu học thuật, vận hành và sinh viên đồ sộ nhưng phân mảnh.<br><br><strong>Giải pháp:</strong> Triển khai nền tảng dữ liệu toàn diện giúp thống nhất dữ liệu nhà trường và thúc đẩy đại học số, đồng hành cùng các cơ sở giáo dục danh tiếng như Đại học Chiết Giang và Đại học Trung Sơn.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 5: CONTACT CTA -->
+        <section class="section-container" style="padding-top: 0;">
+            <div class="cta-banner">
+                <h2>Khai Phá Giá Trị Tài Sản Dữ Liệu Của Bạn</h2>
+                <p>Linotech cung cấp dịch vụ tư vấn và triển khai trọn gói cho các nền tảng Dữ liệu &amp; AI tiên tiến từ DTStack. Hãy đồng hành cùng đội ngũ chuyên gia của chúng tôi để kiến tạo lộ trình chuyển đổi số thông minh ngay hôm nay.</p>
+                <a href="#connect-section" class="btn btn-green" style="padding: 18px 45px; font-size: 1.1rem;">Kết nối với Chuyên gia &rarr;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- KÉO FORM LIÊN HỆ & FOOTER TỪ THƯ MỤC COMMON -->
+    <div id="connect-placeholder"></div>
+    <div id="footer-placeholder"></div>
+
+    <script src="../../../common/main.js"></script>
+
+</body>
+</html>

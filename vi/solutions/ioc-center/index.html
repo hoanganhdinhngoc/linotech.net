@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trung Tâm IOC &amp; Bản Sao Số CIM || Linotech</title>
+    <meta name="description" content="Giải pháp Trung tâm Điều hành Thông minh (IOC) và Nền tảng Bản sao số CIM cung cấp bởi Linotech và Shenzhen Chenpusen Information Technology Co., Ltd.">
+    <link rel="alternate" hreflang="en" href="https://linotech.net/solutions/ioc-center/">
+    <link rel="alternate" hreflang="vi" href="https://linotech.net/vi/solutions/ioc-center/">
+    <link rel="alternate" hreflang="x-default" href="https://linotech.net/solutions/ioc-center/">
+    <link rel="stylesheet" href="../../../common/style.css">
+    
+    <style>
+        /* --- IOC PAGE SPECIFIC STYLES --- */
+        .hero {
+            height: 80vh; min-height: 500px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px; box-sizing: border-box;
+            background: radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.15), rgba(37, 99, 235, 0.1) 40%, transparent 70%);
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; letter-spacing: -1px; font-weight: 600; line-height: 1.1;}
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin-bottom: 40px; }
+
+        /* --- GLOW EFFECTS --- */
+        .glow-left { position: absolute; top: 10%; left: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(34, 197, 94, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .glow-right { position: absolute; top: 10%; right: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(37, 99, 235, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .content-relative { position: relative; z-index: 1; }
+
+        /* --- SOLUTIONS GRID --- */
+        .solutions-grid {
+            display: grid; gap: 25px; margin-top: 50px;
+        }
+        .solutions-grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .solutions-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        
+        .solution-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 40px 30px; transition: all 0.3s ease;
+            display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .solution-card:hover {
+            transform: translateY(-10px); background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary-green); box-shadow: 0 10px 30px rgba(34, 197, 94, 0.1);
+        }
+        .solution-card h3 { color: var(--text-light); font-size: 1.5rem; margin-bottom: 15px; line-height: 1.3;}
+        .solution-card p { color: var(--text-muted); font-size: 1rem; margin: 0; line-height: 1.6;}
+
+        /* --- CALL TO ACTION (DIGITAL TWIN ECOSYSTEM) --- */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(34, 197, 94, 0.2));
+            border: 1px solid var(--primary-blue); border-radius: 30px;
+            padding: 60px 40px; text-align: center; margin-top: 80px;
+        }
+        .cta-banner h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-banner p { font-size: 1.1rem; color: #e2e8f0; max-width: 600px; margin: 0 auto 30px auto; }
+
+        @media (max-width: 992px) {
+            .solutions-grid-4, .solutions-grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .solutions-grid-4, .solutions-grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THIẾT LẬP ROOT PATH (Lùi 3 cấp thư mục) -->
+    <script>window.ROOT_PATH = '../../../'; window.SITE_LANG = 'vi'; window.PAGE_PATH = 'solutions/ioc-center/';</script>
+
+    <div id="header-placeholder"></div>
+
+    <main style="padding-top: 80px;">
+        <!-- SEGMENT 1: HERO & IOC INTRO -->
+        <section class="hero">
+            <h1>Bản Sao Số CIM &amp; Nền Tảng IOC</h1>
+            <p>Nâng tầm quản trị đô thị thông minh và doanh nghiệp với nền tảng Mô hình Thông tin Đô thị (CIM) và Trung tâm Điều hành Thông minh (IOC) tiên tiến từ Shenzhen Chenpusen Information Technology Co., Ltd., tích hợp liền mạch BIM, GIS và AIoT.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#ioc-solutions" class="btn btn-outline">Khám phá Kiến trúc</a>
+                <a href="#connect-section" class="btn btn-green">Nhận tư vấn</a>
+            </div>
+        </section>
+
+        <!-- SEGMENT 2: PLATFORM ARCHITECTURE -->
+        <section id="ioc-solutions" class="section-container">
+            <h2 class="section-title" style="margin-bottom: 15px;">Kiến Trúc Nền Tảng Toàn Diện</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.15rem;">
+                Nền tảng hợp nhất khai thác dữ liệu nền, điện toán AI và cổng kết nối biên để xây dựng hạ tầng bản sao số tối ưu cho đô thị hiện đại.
+            </p>
+            
+            <div class="solutions-grid solutions-grid-4">
+                <div class="solution-card">
+                    <h3>Nền tảng IoT</h3>
+                    <p>Xử lý thu thập dữ liệu thời gian thực, đăng ký thiết bị, bộ quy tắc tự động và định tuyến thông điệp trên mạng lưới thiết bị IoT quy mô lớn.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>AI &amp; Mô hình Thuật toán</h3>
+                    <p>Vận hành bởi năng lực tính toán AI tiên tiến phục vụ giám sát an ninh, phân tích lưu lượng hành khách, mô phỏng giao thông và mạng lưới đường ống.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>Quản trị 3D GIS</h3>
+                    <p>Quản lý mô hình BIM/CIM với kỹ thuật tối ưu dung lượng nhẹ, quản trị không gian địa lý và dịch vụ nền không gian cho dựng hình bản sao số chính xác.</p>
+                </div>
+                <div class="solution-card">
+                    <h3>Trực quan hóa CIM</h3>
+                    <p>Ứng dụng giao diện đa thiết bị có khả năng mở rộng cao cho các bảng điều khiển đô thị thông minh, công trường thông minh, phát thải xanh và thu hút đầu tư công nghiệp.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 3: SMART SCENARIOS / USE CASES -->
+        <section class="section-container">
+            <div class="glow-left"></div>
+            <div class="content-relative">
+                <h2 class="section-title" style="margin-bottom: 15px;">Vận Hành Thông Minh Đa Kịch Bản</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 1.15rem;">Cung cấp khả năng trực quan hóa chuyên sâu cho mọi hệ sinh thái vận hành, hỗ trợ điều hành tập trung thông minh.</p>
+                
+                <div class="solutions-grid solutions-grid-3">
+                    <div class="solution-card" style="padding: 25px;">
+                        <img src="../../../cdn/images/smart-city.jpg" alt="Giao thông &amp; Đô thị Thông minh" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.3rem;">Đô thị &amp; Giao thông Thông minh</h3>
+                        <p>Theo dõi điều phối xe – đường theo thời gian thực, lộ trình xe buýt tự hành, hệ thống giao nhận không người lái và xe vệ sinh tự động. Đảm bảo lưu thông đô thị mượt mà cùng quản lý bãi đỗ xe thông minh.</p>
+                    </div>
+                    <div class="solution-card" style="padding: 25px;">
+                        <img src="../../../cdn/images/smart-constructionsite.jpg" alt="Công trường Thông minh" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.3rem;">Công trường Thông minh</h3>
+                        <p>Giám sát toàn diện tiến độ thi công, chấm công nhân sự và an ninh chu vi. Phân tích chỉ số môi trường thời gian thực như AQI, PM2.5, điện năng và lượng nước tiêu thụ nhằm giảm thiểu rủi ro an toàn.</p>
+                    </div>
+                    <div class="solution-card" style="padding: 25px;">
+                        <img src="../../../cdn/images/low-carbon.jpg" alt="Mạng lưới Xanh Phát thải Thấp" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.3rem;">Mạng lưới Xanh Phát thải Thấp</h3>
+                        <p>Vận hành Nhà máy Điện Ảo (VPP) bằng cách tích hợp điện mặt trời, hệ thống lưu trữ năng lượng và điều phối phụ tải linh hoạt. Trực quan hóa dòng năng lượng và hiệu suất để hướng tới vận hành bền vững.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 4: DEEP DIVE (AI & BUILDING SUPPORT) -->
+        <section class="section-container">
+            <div class="glow-right"></div>
+            <div class="content-relative">
+                <h2 class="section-title">AI Thế Hệ Mới &amp; Quản Trị Vi Mô Tinh Gọn</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 40px;">
+                    <div>
+                        <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 20px;">Tương Tác Thông Minh Với AI</h3>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">
+                            Nâng tầm trải nghiệm người dùng với mô hình nhân vật ảo dựng trên nền Unity. Nền tảng tích hợp thư viện avatar kỹ thuật số phong phú, kết hợp tổng hợp giọng nói và nhận diện giọng nói độ chính xác cao (&gt;90%). Sử dụng khẩu lệnh NLP để điều khiển trực quan bảng điều khiển IOC và hỗ trợ ra quyết định nhanh chóng.
+                        </p>
+                        
+                        <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 20px; margin-top: 40px;">Hỗ Trợ Tòa Nhà Số</h3>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">
+                            Quan sát vận hành tòa nhà chi tiết đến từng phân hệ, giúp giảm chi phí bảo trì và rút ngắn thời gian phản ứng sự cố.
+                        </p>
+                        <ul class="feature-list">
+                            <li><strong>Giám sát Trực quan 3D:</strong> Hiển thị sống động từ quy mô tổng thể đến từng chi tiết vi mô.</li>
+                            <li><strong>Kiểm soát Toàn hệ thống:</strong> Theo dõi trực tiếp HVAC, chiếu sáng, cấp thoát nước, phân phối điện và trạng thái thang máy.</li>
+                            <li><strong>Mô phỏng Độ chính xác cao:</strong> Bóc tách cấu trúc tòa nhà trực quan và tra cứu tuyến đường ống phục vụ bảo trì hiệu quả.</li>
+                        </ul>
+                    </div>
+                    <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.02);">
+                        <img src="../../../cdn/images/dashboard-ioc-center.png" alt="Bảng điều khiển IOC" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 5: SUCCESS STORIES -->
+        <section class="section-container">
+            <div class="glow-left"></div>
+            <div class="content-relative">
+                <h2 class="section-title" style="margin-bottom: 15px;">Câu Chuyện Thành Công</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 1.15rem;">Các dự án triển khai thực tế khẳng định sức mạnh chuyển đổi số của nền tảng CIM &amp; IOC.</p>
+                
+                    <div class="solutions-grid solutions-grid-3">
+                        <div class="solution-card" style="padding: 25px;">
+                            <img src="../../../cdn/images/kexing-science-park.jpg" alt="Khu Công nghệ Khoa học Kexing" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                            <h3 style="font-size: 1.3rem;">Khu Khoa học Kexing</h3>
+                            <p><strong>Bối cảnh:</strong> Tổ hợp công viên công nghệ thông minh quy mô tỷ đô với hơn 40.000 nhân sự và 400+ doanh nghiệp công nghệ cao.<br><br><strong>Giải pháp:</strong> Triển khai nền tảng vận hành số tích hợp IoT, quản lý tài sản và dịch vụ vận hành nhằm tiết giảm năng lượng và nâng cao rõ rệt hiệu suất phục vụ.</p>
+                        </div>
+                        <div class="solution-card" style="padding: 25px;">
+                            <img src="../../../cdn/images/zhuhai-gree-group.jpg" alt="Tập đoàn Zhuhai Gree" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                            <h3 style="font-size: 1.3rem;">Tập đoàn Zhuhai Gree</h3>
+                            <p><strong>Bối cảnh:</strong> Doanh nghiệp nhà nước xây dựng khu công nghiệp hiện đại tích hợp hài hòa sản xuất, đời sống và sinh thái.<br><br><strong>Giải pháp:</strong> Triển khai giải pháp thông minh toàn diện gồm 4 nền tảng lõi, 9 nhóm ứng dụng tích hợp và 18 phân hệ thông minh, kiến tạo không gian công nghiệp kiểu mẫu.</p>
+                        </div>
+                        <div class="solution-card" style="padding: 25px;">
+                            <img src="../../../cdn/images/lenovo-smart-park.jpg" alt="Cơ sở Sản xuất Thông minh Toàn cầu Lenovo" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                            <h3 style="font-size: 1.3rem;">Sản xuất Thông minh Lenovo</h3>
+                            <p><strong>Bối cảnh:</strong> Trung tâm điều hành toàn cầu của tập đoàn Fortune 500 đòi hỏi vận hành sản xuất số đồng bộ.<br><br><strong>Giải pháp:</strong> Triển khai IOC toàn cầu dựa trên IoT, quản trị ESG và bảo trì số BIM, giúp chỉ huy thống nhất toàn cầu, tinh gọn quản lý đa nhà máy và nâng cao năng suất vượt bậc.</p>
+                        </div>
+                    </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 6: INTERACTIVE DEMO (CTA) -->
+        <section class="section-container" style="padding-top: 0;">
+            <div class="cta-banner">
+                <h2>Trải Nghiệm Hệ Sinh Thái Bản Sao Số</h2>
+                <p>Bước vào tương lai của quản trị đô thị và doanh nghiệp. Khám phá nền tảng demo tương tác CIM/IOC trực quan, sinh động được thiết kế riêng để trình diễn năng lực công nghệ của chúng tôi.</p>
+                <a href="http://viet.yaoguangxingtu.asia" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="padding: 18px 45px; font-size: 1.1rem;">Mở Demo Trực Tuyến &rarr;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- KÉO FORM LIÊN HỆ & FOOTER TỪ THƯ MỤC COMMON -->
+    <div id="connect-placeholder"></div>
+    <div id="footer-placeholder"></div>
+
+    <script src="../../../common/main.js"></script>
+
+</body>
+</html>

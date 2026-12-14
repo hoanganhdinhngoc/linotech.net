@@ -70,6 +70,36 @@
             line-height: 1.6;
         }
 
+        .utility-lang-switcher {
+            position: fixed;
+            top: 24px;
+            right: 5%;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10;
+            font-size: 0.9rem;
+        }
+
+        .utility-lang-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            font: inherit;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .utility-lang-btn:hover {
+            color: #22c55e;
+        }
+
+        .utility-lang-btn.active {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
         /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
@@ -80,22 +110,78 @@
 </head>
 <body>
 
+    <div class="utility-lang-switcher" aria-label="Language switcher">
+        <button type="button" class="utility-lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="utility-lang-btn" data-lang="vi">VN</button>
+    </div>
+
     <main class="hero" id="maintenance-section">
         <img src="/cdn/images/logo-dark-theme-reg.png" alt="Linotech Logo" class="logo">
         
-        <h1>Under Maintenance</h1>
-        <p>The Linotech website is currently undergoing scheduled maintenance. We are working hard to bring you a better experience and will be published in the near future.</p>
+        <h1 id="maintenanceTitle">Under Maintenance</h1>
+        <p id="maintenanceDesc">The Linotech website is currently undergoing scheduled maintenance. We are working hard to bring you a better experience and will be published in the near future.</p>
     </main>
 
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const maintenanceSection = document.getElementById('maintenance-section');
-            
-            // Thêm độ trễ nhỏ 100ms để đảm bảo CSS transition hoạt động trơn tru sau khi load
-            setTimeout(() => {
-                maintenanceSection.classList.add('loaded');
-            }, 100);
-        });
+        (function () {
+            const COPY = {
+                en: {
+                    htmlLang: 'en',
+                    title: 'Linotech - Under Maintenance',
+                    heading: 'Under Maintenance',
+                    desc: 'The Linotech website is currently undergoing scheduled maintenance. We are working hard to bring you a better experience and will be published in the near future.'
+                },
+                vi: {
+                    htmlLang: 'vi',
+                    title: 'Linotech - Đang Bảo Trì',
+                    heading: 'Hệ Thống Đang Bảo Trì',
+                    desc: 'Website Linotech hiện đang trong quá trình bảo trì định kỳ để nâng cấp trải nghiệm. Chúng tôi sẽ sớm hoàn tất và quay trở lại phục vụ quý khách.'
+                }
+            };
+
+            function detectInitialLang() {
+                const params = new URLSearchParams(window.location.search);
+                const queryLang = params.get('lang');
+                if (queryLang === 'vi' || queryLang === 'en') return queryLang;
+                const path = window.location.pathname || '';
+                if (path === '/vi' || path.startsWith('/vi/')) return 'vi';
+                try {
+                    if (localStorage.getItem('linotech_lang') === 'vi') return 'vi';
+                } catch (_) {}
+                return 'en';
+            }
+
+            function applyLang(lang) {
+                const t = COPY[lang] || COPY.en;
+                document.documentElement.lang = t.htmlLang;
+                document.title = t.title;
+                const titleEl = document.getElementById('maintenanceTitle');
+                const descEl = document.getElementById('maintenanceDesc');
+                if (titleEl) titleEl.textContent = t.heading;
+                if (descEl) descEl.textContent = t.desc;
+                document.querySelectorAll('.utility-lang-btn[data-lang]').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+                });
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const maintenanceSection = document.getElementById('maintenance-section');
+                applyLang(detectInitialLang());
+
+                document.querySelectorAll('.utility-lang-btn[data-lang]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const lang = btn.getAttribute('data-lang');
+                        try { localStorage.setItem('linotech_lang', lang); } catch (_) {}
+                        applyLang(lang);
+                    });
+                });
+                
+                // Thêm độ trễ nhỏ 100ms để đảm bảo CSS transition hoạt động trơn tru sau khi load
+                setTimeout(() => {
+                    maintenanceSection.classList.add('loaded');
+                }, 100);
+            });
+        })();
     </script>
 
 </body>

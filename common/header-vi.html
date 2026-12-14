@@ -1,0 +1,37 @@
+<header>
+    <div class="logo-container">
+        <a href="{{LANG_ROOT}}index.html"><img src="{{ROOT_PATH}}cdn/images/logo-dark-theme-reg.png" alt="Linotech Logo" class="site-logo"></a>
+    </div>
+    <input type="checkbox" id="menu-toggle" hidden>
+    <div class="mobile-actions">
+        <span class="lang-switcher" aria-label="Chuyển đổi ngôn ngữ">
+            <a href="#" class="lang-link" data-lang="en">EN</a>
+            <a href="#" class="lang-link active" data-lang="vi">VN</a>
+        </span>
+        <label for="menu-toggle" class="mobile-menu-btn" style="color: white; font-size: 1.8rem; cursor: pointer; display: none;">☰</label>
+    </div>
+    <nav class="main-nav">
+        <ul>
+            <li><a href="{{LANG_ROOT}}about-us/">Về chúng tôi</a></li>
+            
+            <li class="has-dropdown">
+                <a href="{{LANG_ROOT}}solutions/">Giải pháp <span class="dropdown-arrow">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="{{LANG_ROOT}}solutions/zstack/">ZStack</a></li>
+                    <li><a href="{{LANG_ROOT}}solutions/ioc-center/">Trung tâm IOC</a></li>
+                    <li><a href="{{LANG_ROOT}}solutions/data-platforms/">Nền tảng Dữ liệu</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="{{LANG_ROOT}}index.html#connect-section">Liên hệ</a></li>
+        </ul>
+    </nav>
+    <div class="contact-info">
+        <span>(+84) 904 018 589</span>
+        <span style="color: var(--text-muted);">|</span>
+        <span class="lang-switcher" aria-label="Chuyển đổi ngôn ngữ">
+            <a href="#" class="lang-link" data-lang="en">EN</a>
+            <a href="#" class="lang-link active" data-lang="vi">VN</a>
+        </span>
+    </div>
+</header>

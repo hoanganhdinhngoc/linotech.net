@@ -1,13 +1,48 @@
 // ==========================================
+// LANGUAGE HELPERS
+// ==========================================
+
+function getCurrentLang() {
+    if (window.SITE_LANG === 'vi') return 'vi';
+    if (window.SITE_LANG === 'en') return 'en';
+    const path = window.location.pathname || '';
+    if (path === '/vi' || path.startsWith('/vi/')) return 'vi';
+    return 'en';
+}
+
+function getLangBasePath(basePath, lang) {
+    return lang === 'vi' ? basePath + 'vi/' : basePath;
+}
+
+// ==========================================
 // SEND CONTACT FORM DATA TO CLOUDFLARE FUNCTIONS
 // ==========================================
 
 const CLOUDFLARE_API_CONTACT_URL = "/api/contact";
 
+const CONTACT_MESSAGES = {
+    en: {
+        sending: 'Sending...',
+        send: 'Send',
+        success: 'Message sent successfully!',
+        serverError: 'An error occurred. Please try again.',
+        networkError: 'Network error. Please try again.'
+    },
+    vi: {
+        sending: 'Đang gửi...',
+        send: 'Gửi',
+        success: 'Gửi thông tin thành công! Chúng tôi sẽ liên hệ lại sớm nhất.',
+        serverError: 'Đã xảy ra lỗi. Vui lòng thử lại.',
+        networkError: 'Lỗi kết nối mạng. Vui lòng thử lại.'
+    }
+};
+
 // Function Setup Contact Form
-function setupContactForm() {
+function setupContactForm(lang = 'en') {
     const form = document.getElementById('linotechContactForm');
     if (!form) return;
+
+    const messages = CONTACT_MESSAGES[lang] || CONTACT_MESSAGES.en;
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -25,7 +60,7 @@ function setupContactForm() {
             submittedAt: new Date().toISOString()
         };
 
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = 'Sending...'; }
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = messages.sending; }
 
         // Bắn dữ liệu về Cloudflare Functions
         fetch(CLOUDFLARE_API_CONTACT_URL, {
@@ -39,7 +74,7 @@ function setupContactForm() {
                 if (feedbackMsg) {
                     feedbackMsg.style.display = 'inline-block';
                     feedbackMsg.style.color = 'var(--primary-green)';
-                    feedbackMsg.innerText = 'Message sent successfully!';
+                    feedbackMsg.innerText = messages.success;
                 }
                 form.reset();
             } else {
@@ -47,7 +82,7 @@ function setupContactForm() {
                 if (feedbackMsg) {
                     feedbackMsg.style.display = 'inline-block';
                     feedbackMsg.style.color = 'red';
-                    feedbackMsg.innerText = 'An error occurred. Please try again.';
+                    feedbackMsg.innerText = messages.serverError;
                 }
             }
         })
@@ -56,11 +91,11 @@ function setupContactForm() {
             if (feedbackMsg) {
                 feedbackMsg.style.display = 'inline-block';
                 feedbackMsg.style.color = 'red';
-                feedbackMsg.innerText = 'Network error. Please try again.';
+                feedbackMsg.innerText = messages.networkError;
             }
         })
         .finally(() => {
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = 'Send'; }
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = messages.send; }
             if (feedbackMsg) { setTimeout(() => { feedbackMsg.style.display = 'none'; }, 5000); }
         });
     });
@@ -126,9 +161,59 @@ function setupMobileDropdown() {
 }
 
 // ==========================================
+// LANGUAGE SWITCHER (EN / VN)
+// ==========================================
+function setupLanguageSwitcher(currentLang) {
+    const langLinks = document.querySelectorAll('.lang-link[data-lang]');
+    if (!langLinks.length) return;
+
+    let pagePath = '';
+    if (typeof window.PAGE_PATH === 'string') {
+        pagePath = window.PAGE_PATH;
+    } else {
+        let p = window.location.pathname || '/';
+        if (p === '/vi' || p === '/vi/') {
+            p = '';
+        } else if (p.startsWith('/vi/')) {
+            p = p.slice(4);
+        } else {
+            p = p.replace(/^\/+/, '');
+        }
+        p = p.replace(/index\.html$/i, '');
+        if (p && !p.endsWith('/')) p += '/';
+        pagePath = p;
+    }
+
+    const basePath = window.ROOT_PATH || './';
+
+    langLinks.forEach(link => {
+        const targetLang = link.getAttribute('data-lang');
+        if (!targetLang) return;
+
+        const targetBase = getLangBasePath(basePath, targetLang);
+        const suffix = window.location.protocol === 'file:' ? (pagePath + 'index.html') : pagePath;
+        const buildTargetUrl = () => targetBase + suffix + (window.location.hash || '');
+
+        link.setAttribute('href', buildTargetUrl());
+        link.classList.toggle('active', targetLang === currentLang);
+
+        link.addEventListener('click', function (e) {
+            if (targetLang === currentLang) {
+                e.preventDefault();
+                return;
+            }
+            try {
+                localStorage.setItem('linotech_lang', targetLang);
+            } catch (_) {}
+            this.setAttribute('href', buildTargetUrl());
+        });
+    });
+}
+
+// ==========================================
 // LOAD COMPONENTS & REPLACE PATHS (TỐI ƯU HÓA PROMISE)
 // ==========================================
-async function loadComponent(placeholderId, filePath) {
+async function loadComponent(placeholderId, filePath, lang = 'en') {
     const placeholder = document.getElementById(placeholderId);
     if (!placeholder) return; 
 
@@ -138,9 +223,11 @@ async function loadComponent(placeholderId, filePath) {
         
         let html = await response.text();
         
-        // Thay thế biến {{ROOT_PATH}} bằng đường dẫn tương đối của trang hiện tại
+        // Thay thế biến {{ROOT_PATH}} và {{LANG_ROOT}} bằng đường dẫn tương đối của trang hiện tại
         const basePath = window.ROOT_PATH || './';
+        const langRoot = getLangBasePath(basePath, lang);
         html = html.replace(/\{\{ROOT_PATH\}\}/g, basePath);
+        html = html.replace(/\{\{LANG_ROOT\}\}/g, langRoot);
         
         placeholder.innerHTML = html;
     } catch (error) {
@@ -152,18 +239,21 @@ async function loadComponent(placeholderId, filePath) {
 // Khởi chạy khi DOM sẵn sàng bằng async/await
 document.addEventListener("DOMContentLoaded", async () => {
     const basePath = window.ROOT_PATH || './';
+    const lang = getCurrentLang();
+    const isVi = lang === 'vi';
     
     // Tải song song cả 3 component để tăng tốc độ hiển thị
     await Promise.all([
-        loadComponent('header-placeholder', basePath + 'common/header.html'),
-        loadComponent('connect-placeholder', basePath + 'common/connect.html'),
-        loadComponent('footer-placeholder', basePath + 'common/footer.html')
+        loadComponent('header-placeholder', basePath + (isVi ? 'common/header-vi.html' : 'common/header.html'), lang),
+        loadComponent('connect-placeholder', basePath + (isVi ? 'common/connect-vi.html' : 'common/connect.html'), lang),
+        loadComponent('footer-placeholder', basePath + (isVi ? 'common/footer-vi.html' : 'common/footer.html'), lang)
     ]);
 
     // Chỉ gọi hàm setup 1 lần duy nhất sau khi mọi HTML đã được chèn vào trang
-    setupContactForm();
+    setupContactForm(lang);
     setupSmartContactLinks();
     setupMobileDropdown();
+    setupLanguageSwitcher(lang);
 });
 
 // ==========================================

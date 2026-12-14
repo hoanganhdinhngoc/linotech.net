@@ -106,6 +106,36 @@
             transform: translateY(-2px);
         }
 
+        .utility-lang-switcher {
+            position: fixed;
+            top: 24px;
+            right: 5%;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10;
+            font-size: 0.9rem;
+        }
+
+        .utility-lang-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            font: inherit;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .utility-lang-btn:hover {
+            color: #22c55e;
+        }
+
+        .utility-lang-btn.active {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
         /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
             .error-code {
@@ -129,26 +159,91 @@
 </head>
 
 <body>
+    <div class="utility-lang-switcher" aria-label="Language switcher">
+        <button type="button" class="utility-lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="utility-lang-btn" data-lang="vi">VN</button>
+    </div>
+
     <main class="hero" id="maintenance-section">
         <img src="/cdn/images/logo-dark-theme-reg.png" alt="Linotech Logo" class="logo">
 
         <div class="error-code">404</div>
-        <h1>Page Not Found</h1>
-        <p>The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+        <h1 id="errorTitle">Page Not Found</h1>
+        <p id="errorDesc">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
         </p>
 
-        <a href="/" class="btn">Return to Homepage</a>
+        <a href="/" class="btn" id="homeBtn">Return to Homepage</a>
     </main>
 
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const maintenanceSection = document.getElementById('maintenance-section');
+        (function () {
+            const COPY = {
+                en: {
+                    htmlLang: 'en',
+                    title: 'Linotech - Page Not Found',
+                    heading: 'Page Not Found',
+                    desc: 'The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.',
+                    btnText: 'Return to Homepage',
+                    btnHref: '/'
+                },
+                vi: {
+                    htmlLang: 'vi',
+                    title: 'Linotech - Không tìm thấy trang',
+                    heading: 'Không Tìm Thấy Trang',
+                    desc: 'Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không khả dụng.',
+                    btnText: 'Quay về Trang chủ',
+                    btnHref: '/vi/'
+                }
+            };
 
-            // Thêm độ trễ nhỏ 100ms để đảm bảo CSS transition hoạt động trơn tru sau khi load
-            setTimeout(() => {
-                maintenanceSection.classList.add('loaded');
-            }, 100);
-        });
+            function detectInitialLang() {
+                const params = new URLSearchParams(window.location.search);
+                const queryLang = params.get('lang');
+                if (queryLang === 'vi' || queryLang === 'en') return queryLang;
+                const path = window.location.pathname || '';
+                if (path === '/vi' || path.startsWith('/vi/')) return 'vi';
+                try {
+                    if (localStorage.getItem('linotech_lang') === 'vi') return 'vi';
+                } catch (_) {}
+                return 'en';
+            }
+
+            function applyLang(lang) {
+                const t = COPY[lang] || COPY.en;
+                document.documentElement.lang = t.htmlLang;
+                document.title = t.title;
+                const titleEl = document.getElementById('errorTitle');
+                const descEl = document.getElementById('errorDesc');
+                const homeBtn = document.getElementById('homeBtn');
+                if (titleEl) titleEl.textContent = t.heading;
+                if (descEl) descEl.textContent = t.desc;
+                if (homeBtn) {
+                    homeBtn.textContent = t.btnText;
+                    homeBtn.setAttribute('href', t.btnHref);
+                }
+                document.querySelectorAll('.utility-lang-btn[data-lang]').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+                });
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const maintenanceSection = document.getElementById('maintenance-section');
+                applyLang(detectInitialLang());
+
+                document.querySelectorAll('.utility-lang-btn[data-lang]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const lang = btn.getAttribute('data-lang');
+                        try { localStorage.setItem('linotech_lang', lang); } catch (_) {}
+                        applyLang(lang);
+                    });
+                });
+
+                // Thêm độ trễ nhỏ 100ms để đảm bảo CSS transition hoạt động trơn tru sau khi load
+                setTimeout(() => {
+                    maintenanceSection.classList.add('loaded');
+                }, 100);
+            });
+        })();
     </script>
 
     <script src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496"
