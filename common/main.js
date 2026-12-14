@@ -1,17 +1,29 @@
 // ==========================================
-// LANGUAGE HELPERS
+// LANGUAGE HELPERS & CACHE VERSION
 // ==========================================
 
+const ASSET_VERSION = '20261214zh';
+
+const LANG_LABELS = {
+    en: 'EN',
+    vi: 'VI',
+    zh: '简体中文'
+};
+
 function getCurrentLang() {
-    if (window.SITE_LANG === 'vi') return 'vi';
-    if (window.SITE_LANG === 'en') return 'en';
+    if (window.SITE_LANG === 'vi' || window.SITE_LANG === 'zh' || window.SITE_LANG === 'en') {
+        return window.SITE_LANG;
+    }
     const path = window.location.pathname || '';
     if (path === '/vi' || path.startsWith('/vi/')) return 'vi';
+    if (path === '/zh' || path.startsWith('/zh/')) return 'zh';
     return 'en';
 }
 
 function getLangBasePath(basePath, lang) {
-    return lang === 'vi' ? basePath + 'vi/' : basePath;
+    if (lang === 'vi') return basePath + 'vi/';
+    if (lang === 'zh') return basePath + 'zh/';
+    return basePath;
 }
 
 // ==========================================
@@ -34,6 +46,13 @@ const CONTACT_MESSAGES = {
         success: 'Gửi thông tin thành công! Chúng tôi sẽ liên hệ lại sớm nhất.',
         serverError: 'Đã xảy ra lỗi. Vui lòng thử lại.',
         networkError: 'Lỗi kết nối mạng. Vui lòng thử lại.'
+    },
+    zh: {
+        sending: '发送中...',
+        send: '发送',
+        success: '提交成功！我们将尽快与您联系。',
+        serverError: '发生错误，请稍后重试。',
+        networkError: '网络错误，请稍后重试。'
     }
 };
 
@@ -161,20 +180,21 @@ function setupMobileDropdown() {
 }
 
 // ==========================================
-// LANGUAGE SWITCHER (EN / VN)
+// LANGUAGE DROPDOWN SWITCHER (EN / VI / 简体中文)
 // ==========================================
 function setupLanguageSwitcher(currentLang) {
+    const dropdowns = document.querySelectorAll('.lang-dropdown');
     const langLinks = document.querySelectorAll('.lang-link[data-lang]');
-    if (!langLinks.length) return;
+    if (!dropdowns.length || !langLinks.length) return;
 
     let pagePath = '';
     if (typeof window.PAGE_PATH === 'string') {
         pagePath = window.PAGE_PATH;
     } else {
         let p = window.location.pathname || '/';
-        if (p === '/vi' || p === '/vi/') {
+        if (p === '/vi' || p === '/vi/' || p === '/zh' || p === '/zh/') {
             p = '';
-        } else if (p.startsWith('/vi/')) {
+        } else if (p.startsWith('/vi/') || p.startsWith('/zh/')) {
             p = p.slice(4);
         } else {
             p = p.replace(/^\/+/, '');
@@ -185,6 +205,53 @@ function setupLanguageSwitcher(currentLang) {
     }
 
     const basePath = window.ROOT_PATH || './';
+
+    function closeAllDropdowns(exceptDropdown = null) {
+        dropdowns.forEach(dd => {
+            if (dd !== exceptDropdown) {
+                dd.classList.remove('open');
+                const trigger = dd.querySelector('.lang-trigger');
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
+    dropdowns.forEach(dd => {
+        const currentEl = dd.querySelector('.lang-current');
+        if (currentEl) {
+            currentEl.textContent = LANG_LABELS[currentLang] || LANG_LABELS.en;
+        }
+        const trigger = dd.querySelector('.lang-trigger');
+        if (trigger) {
+            trigger.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const willOpen = !dd.classList.contains('open');
+                closeAllDropdowns(dd);
+                dd.classList.toggle('open', willOpen);
+                this.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+
+                if (willOpen) {
+                    const menuToggle = document.getElementById('menu-toggle');
+                    if (menuToggle && menuToggle.checked) {
+                        menuToggle.checked = false;
+                    }
+                }
+            });
+        }
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.lang-dropdown')) {
+            closeAllDropdowns();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeAllDropdowns();
+        }
+    });
 
     langLinks.forEach(link => {
         const targetLang = link.getAttribute('data-lang');
@@ -200,6 +267,7 @@ function setupLanguageSwitcher(currentLang) {
         link.addEventListener('click', function (e) {
             if (targetLang === currentLang) {
                 e.preventDefault();
+                closeAllDropdowns();
                 return;
             }
             try {
@@ -240,13 +308,14 @@ async function loadComponent(placeholderId, filePath, lang = 'en') {
 document.addEventListener("DOMContentLoaded", async () => {
     const basePath = window.ROOT_PATH || './';
     const lang = getCurrentLang();
-    const isVi = lang === 'vi';
+    const suffix = (lang === 'vi' || lang === 'zh') ? `-${lang}` : '';
+    const vQuery = `?v=${ASSET_VERSION}`;
     
     // Tải song song cả 3 component để tăng tốc độ hiển thị
     await Promise.all([
-        loadComponent('header-placeholder', basePath + (isVi ? 'common/header-vi.html' : 'common/header.html'), lang),
-        loadComponent('connect-placeholder', basePath + (isVi ? 'common/connect-vi.html' : 'common/connect.html'), lang),
-        loadComponent('footer-placeholder', basePath + (isVi ? 'common/footer-vi.html' : 'common/footer.html'), lang)
+        loadComponent('header-placeholder', `${basePath}common/header${suffix}.html${vQuery}`, lang),
+        loadComponent('connect-placeholder', `${basePath}common/connect${suffix}.html${vQuery}`, lang),
+        loadComponent('footer-placeholder', `${basePath}common/footer${suffix}.html${vQuery}`, lang)
     ]);
 
     // Chỉ gọi hàm setup 1 lần duy nhất sau khi mọi HTML đã được chèn vào trang

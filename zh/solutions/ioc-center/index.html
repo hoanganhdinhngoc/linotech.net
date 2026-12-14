@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOC 智能运营中心 &amp; CIM 数字孪生 || Linotech</title>
+    <meta name="description" content="由 Linotech 携手深圳市辰普森信息技术有限公司提供的智能运营中心（IOC）与 CIM 数字孪生平台解决方案。">
+    <link rel="alternate" hreflang="en" href="https://linotech.net/solutions/ioc-center/">
+    <link rel="alternate" hreflang="vi" href="https://linotech.net/vi/solutions/ioc-center/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://linotech.net/zh/solutions/ioc-center/">
+    <link rel="alternate" hreflang="x-default" href="https://linotech.net/solutions/ioc-center/">
+    <link rel="stylesheet" href="../../../common/style.css?v=20261214zh">
+    
+    <style>
+        /* --- IOC PAGE SPECIFIC STYLES --- */
+        .hero {
+            height: 80vh; min-height: 500px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px; box-sizing: border-box;
+            background: radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.15), rgba(37, 99, 235, 0.1) 40%, transparent 70%);
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; letter-spacing: -1px; font-weight: 600; line-height: 1.1;}
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin-bottom: 40px; }
+
+        /* --- GLOW EFFECTS --- */
+        .glow-left { position: absolute; top: 10%; left: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(34, 197, 94, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .glow-right { position: absolute; top: 10%; right: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(37, 99, 235, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .content-relative { position: relative; z-index: 1; }
+
+        /* --- SOLUTIONS GRID --- */
+        .solutions-grid {
+            display: grid; gap: 25px; margin-top: 50px;
+        }
+        .solutions-grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .solutions-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        
+        .solution-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 40px 30px; transition: all 0.3s ease;
+            display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .solution-card:hover {
+            transform: translateY(-10px); background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary-green); box-shadow: 0 10px 30px rgba(34, 197, 94, 0.1);
+        }
+        .solution-card h3 { color: var(--text-light); font-size: 1.5rem; margin-bottom: 15px; line-height: 1.3;}
+        .solution-card p { color: var(--text-muted); font-size: 1rem; margin: 0; line-height: 1.6;}
+
+        /* --- CALL TO ACTION (DIGITAL TWIN ECOSYSTEM) --- */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(34, 197, 94, 0.2));
+            border: 1px solid var(--primary-blue); border-radius: 30px;
+            padding: 60px 40px; text-align: center; margin-top: 80px;
+        }
+        .cta-banner h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-banner p { font-size: 1.1rem; color: #e2e8f0; max-width: 600px; margin: 0 auto 30px auto; }
+
+        @media (max-width: 992px) {
+            .solutions-grid-4, .solutions-grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .solutions-grid-4, .solutions-grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THIẾT LẬP ROOT PATH (Lùi 3 cấp thư mục) -->
+    <script>window.ROOT_PATH = '../../../'; window.SITE_LANG = 'zh'; window.PAGE_PATH = 'solutions/ioc-center/';</script>
+
+    <div id="header-placeholder"></div>
+
+    <main style="padding-top: 80px;">
+        <!-- SEGMENT 1: HERO & IOC INTRO -->
+        <section class="hero">
+            <h1>CIM 数字孪生 &amp; IOC 平台</h1>
+            <p>依托深圳市辰普森信息技术有限公司先进的城市信息模型（CIM）与智能运营中心（IOC）平台，无缝融合 BIM、GIS 与 AIoT 技术架构，全面赋能智慧城市与现代化企业运营。</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#ioc-solutions" class="btn btn-outline">探索平台架构</a>
+                <a href="#connect-section" class="btn btn-green">预约技术咨询</a>
+            </div>
+        </section>
+
+        <!-- SEGMENT 2: PLATFORM ARCHITECTURE -->
+        <section id="ioc-solutions" class="section-container">
+            <h2 class="section-title" style="margin-bottom: 15px;">全栈平台技术架构</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.15rem;">
+                统一底座整合基础数据治理、AI 智能算力与边缘网关接入，为现代城市打造高精度的数字孪生基座。
+            </p>
+            
+            <div class="solutions-grid solutions-grid-4">
+                <div class="solution-card">
+                    <h3>IoT 物联平台</h3>
+                    <p>支持海量物联网终端的实时数据采集、设备注册、规则引擎编排与高并发消息代理分发。</p>
+                </div>
+                <div class="solution-card">
+                    <h3>AI 算法与模型中心</h3>
+                    <p>内置先进 AI 视觉与计算引擎，实现安防态势监测、客流密度分析、交通仿真及地下管网建模。</p>
+                </div>
+                <div class="solution-card">
+                    <h3>3D GIS 空间管理</h3>
+                    <p>支持 BIM/CIM 模型轻量化处理、三维地理场景管理与空间基准服务，呈现精准还原的数字孪生体。</p>
+                </div>
+                <div class="solution-card">
+                    <h3>CIM 可视化应用</h3>
+                    <p>高可扩展前端可视化引擎，全面支撑多终端智慧城市、智慧工地、绿色低碳与招商引资大屏。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 3: SMART SCENARIOS / USE CASES -->
+        <section class="section-container">
+            <div class="glow-left"></div>
+            <div class="content-relative">
+                <h2 class="section-title" style="margin-bottom: 15px;">多场景智能运营体系</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 1.15rem;">为各类运营生态提供深度可视化视角，助力实现集中化智能调度管理。</p>
+                
+                <div class="solutions-grid solutions-grid-3">
+                    <div class="solution-card" style="padding: 25px;">
+                        <img src="../../../cdn/images/smart-city.jpg" alt="智慧城市与出行" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.3rem;">智慧城市与智能出行</h3>
+                        <p>实时追踪车路协同运行状态、无人接驳巴士路线、无人配送系统及自动清扫车辆调度，结合智慧停车管理保障城市畅通运行。</p>
+                    </div>
+                    <div class="solution-card" style="padding: 25px;">
+                        <img src="../../../cdn/images/smart-constructionsite.jpg" alt="智慧工地" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.3rem;">智慧工地管理</h3>
+                        <p>全面监管工程进度、人员考勤及周界安防。实时监测 AQI、PM2.5 及水电能耗等环境指标，有效降低现场施工安全隐患。</p>
+                    </div>
+                    <div class="solution-card" style="padding: 25px;">
+                        <img src="../../../cdn/images/low-carbon.jpg" alt="绿色低碳网络" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.3rem;">绿色低碳能源网</h3>
+                        <p>整合光伏发电、储能设备与柔性负荷调控构建虚拟电厂（VPP），直观呈现能源流向与能效指标，助力实现可持续发展目标。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 4: DEEP DIVE (AI & BUILDING SUPPORT) -->
+        <section class="section-container">
+            <div class="glow-right"></div>
+            <div class="content-relative">
+                <h2 class="section-title">新一代 AI 交互与精细化管理</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 40px;">
+                    <div>
+                        <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 20px;">AI 智能交互体验</h3>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">
+                            基于 Unity 引擎打造沉浸式虚拟数字人交互模型。平台内置丰富数字人形象库，融合语音合成与高精度语音识别技术（准确率超 90%），支持通过 NLP 自然语言语音指令直观操控 IOC 指挥大屏，大幅提升应急响应与辅助决策效率。
+                        </p>
+                        
+                        <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 20px; margin-top: 40px;">数字楼宇精细运维</h3>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">
+                            深入楼宇每一处细节的可视化洞察，显著降低日常运维成本并缩短故障排查时间。
+                        </p>
+                        <ul class="feature-list">
+                            <li><strong>3D 全景可视化监控：</strong> 支持从宏观园区到微观设备层的无级缩放呈现。</li>
+                            <li><strong>全系统集中管控：</strong> 实时监测暖通空调（HVAC）、照明、给排水、供配电及电梯运行状态。</li>
+                            <li><strong>高精度结构仿真：</strong> 支持建筑结构直观拆解与管线走向穿透查询，全面提升检修效率。</li>
+                        </ul>
+                    </div>
+                    <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.02);">
+                        <img src="../../../cdn/images/dashboard-ioc-center.png" alt="IOC 指挥大屏" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 5: SUCCESS STORIES -->
+        <section class="section-container">
+            <div class="glow-left"></div>
+            <div class="content-relative">
+                <h2 class="section-title" style="margin-bottom: 15px;">标杆成功案例</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 1.15rem;">行业领先落地项目，充分展现 CIM 与 IOC 平台的数字化变革价值。</p>
+                
+                    <div class="solutions-grid solutions-grid-3">
+                        <div class="solution-card" style="padding: 25px;">
+                            <img src="../../../cdn/images/kexing-science-park.jpg" alt="科兴科学园" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                            <h3 style="font-size: 1.3rem;">科兴科学园</h3>
+                            <p><strong>项目背景：</strong>汇聚 40,000+ 科技人才与 400+ 高新技术企业的百亿级智慧科创园区。<br><br><strong>解决方案：</strong>部署融合 IoT 物联、资产管理与园区运营服务的数字运营平台，实现能耗精细压降与服务响应效率大幅跃升。</p>
+                        </div>
+                        <div class="solution-card" style="padding: 25px;">
+                            <img src="../../../cdn/images/zhuhai-gree-group.jpg" alt="珠海格力集团" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                            <h3 style="font-size: 1.3rem;">珠海格力集团</h3>
+                            <p><strong>项目背景：</strong>大型国企打造融合生产、生活与生态于一体的现代化产城融合示范园区。<br><br><strong>解决方案：</strong>以 4 大基础平台、9 大核心应用集成及 18 项智能化子系统集成构建智慧园区底座，树立高端工业园区新标杆。</p>
+                        </div>
+                        <div class="solution-card" style="padding: 25px;">
+                            <img src="../../../cdn/images/lenovo-smart-park.jpg" alt="联想全球智能制造基地" style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 20px;">
+                            <h3 style="font-size: 1.3rem;">联想智能制造</h3>
+                            <p><strong>项目背景：</strong>世界 500 强企业全球运营中心，急需覆盖多工厂的数字化智能制造协同体系。<br><br><strong>解决方案：</strong>打造基于 IoT、ESG 碳排管理与 BIM 数字运维的全球 IOC 平台，实现全球统一指挥、多基地精细化管控与生产效率显著提升。</p>
+                        </div>
+                    </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 6: INTERACTIVE DEMO (CTA) -->
+        <section class="section-container" style="padding-top: 0;">
+            <div class="cta-banner">
+                <h2>亲身体验数字孪生生态</h2>
+                <p>步入智慧城市与企业运营新视界。欢迎立即访问我们专为呈现技术实力而打造的 CIM/IOC 交互式在线演示平台。</p>
+                <a href="http://viet.yaoguangxingtu.asia" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="padding: 18px 45px; font-size: 1.1rem;">启动在线演示 &rarr;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- KÉO FORM LIÊN HỆ & FOOTER TỪ THƯ MỤC COMMON -->
+    <div id="connect-placeholder"></div>
+    <div id="footer-placeholder"></div>
+
+    <script src="../../../common/main.js?v=20261214zh"></script>
+
+</body>
+</html>

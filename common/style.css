@@ -33,7 +33,7 @@ body {
     width: 100%;
     background-color: var(--bg-dark);
     color: var(--text-light);
-    font-family: 'SVN-Gilroy', sans-serif; 
+    font-family: 'SVN-Gilroy', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; 
     font-weight: 300; 
     overflow-x: hidden;
     line-height: 1.6;
@@ -70,7 +70,7 @@ h1, h2, h3, h4 {
     cursor: pointer;
     transition: all 0.3s ease; 
     border: 1px solid transparent; 
-    font-family: 'SVN-Gilroy', sans-serif; 
+    font-family: 'SVN-Gilroy', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; 
     font-size: 1rem;
     white-space: nowrap;
 }
@@ -158,28 +158,147 @@ header {
     display: none;
 }
 
-.lang-switcher {
+.lang-dropdown {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+}
+
+.lang-dropdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    height: 14px;
+    display: block;
+}
+
+.lang-trigger {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 6px 14px;
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.lang-trigger:hover,
+.lang-dropdown.open .lang-trigger {
+    border-color: var(--primary-green);
+    background: rgba(34, 197, 94, 0.08);
+}
+
+.lang-arrow {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    transition: transform 0.25s ease, color 0.25s ease;
+    display: inline-block;
+    line-height: 1;
+}
+
+.lang-dropdown.open .lang-arrow {
+    transform: rotate(180deg);
+    color: var(--primary-green);
+}
+
+.lang-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto;
+    min-width: 140px;
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    background: rgba(7, 11, 20, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    z-index: 200;
+}
+
+.lang-menu li {
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 .lang-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    border-radius: 8px;
     color: var(--text-muted);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 400;
-    transition: color 0.2s ease;
+    white-space: nowrap;
+    transition: all 0.2s ease;
     cursor: pointer;
 }
 
 .lang-link:hover {
+    background: rgba(255, 255, 255, 0.06);
     color: var(--primary-green);
 }
 
 .lang-link.active {
     color: var(--text-light);
     font-weight: 600;
+    background: rgba(34, 197, 94, 0.12);
+}
+
+.lang-link.active::after {
+    content: '•';
+    color: var(--primary-green);
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.lang-dropdown.open .lang-menu {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (min-width: 993px) {
+    .lang-dropdown:hover .lang-menu {
+        visibility: visible;
+        pointer-events: auto;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .lang-dropdown:hover .lang-arrow {
+        transform: rotate(180deg);
+        color: var(--primary-green);
+    }
+
+    .lang-dropdown:hover .lang-trigger {
+        border-color: var(--primary-green);
+        background: rgba(34, 197, 94, 0.08);
+    }
 }
 
 /* --- DROPDOWN MENU (DESKTOP) --- */
@@ -337,7 +456,7 @@ header {
     border-radius: 8px; 
     padding: 12px 16px; 
     color: white; 
-    font-family: 'SVN-Gilroy', sans-serif; 
+    font-family: 'SVN-Gilroy', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; 
     font-weight: 300; 
     font-size: 0.95rem; 
     transition: all 0.3s ease; 
@@ -476,7 +595,8 @@ textarea.form-input {
     .section-title { font-size: 2.8rem; margin-bottom: 40px; }
     
     /* Header Responsive */
-    .mobile-actions { display: flex; align-items: center; gap: 16px; }
+    .mobile-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-trigger { padding: 5px 12px; font-size: 0.85rem; }
     .mobile-menu-btn { display: block !important; }
     .contact-info { display: none; }
     .main-nav { 

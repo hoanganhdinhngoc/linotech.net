@@ -19,7 +19,7 @@
         html {
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
             background-color: var(--bg-base);
             color: #ffffff;
             height: 100%;
@@ -106,34 +106,154 @@
             transform: translateY(-2px);
         }
 
-        .utility-lang-switcher {
+        .lang-dropdown {
             position: fixed;
             top: 24px;
             right: 5%;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            z-index: 10;
-            font-size: 0.9rem;
+            z-index: 20;
         }
 
-        .utility-lang-btn {
-            background: none;
-            border: none;
-            padding: 0;
-            font: inherit;
-            color: var(--text-muted);
+        .lang-dropdown::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100%;
+            height: 14px;
+            display: block;
+        }
+
+        .lang-trigger {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 6px 14px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             cursor: pointer;
-            transition: color 0.2s ease;
+            transition: all 0.25s ease;
+            white-space: nowrap;
         }
 
-        .utility-lang-btn:hover {
+        .lang-trigger:hover,
+        .lang-dropdown.open .lang-trigger {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.08);
+        }
+
+        .lang-arrow {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            transition: transform 0.25s ease, color 0.25s ease;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .lang-dropdown.open .lang-arrow {
+            transform: rotate(180deg);
             color: #22c55e;
         }
 
-        .utility-lang-btn.active {
+        .lang-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            left: auto;
+            min-width: 140px;
+            list-style: none;
+            margin: 0;
+            padding: 8px;
+            background: rgba(7, 11, 20, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            visibility: hidden;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.25s ease;
+            z-index: 200;
+        }
+
+        .lang-menu li {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .lang-option {
+            width: 100%;
+            background: none;
+            border: none;
+            font: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 14px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 400;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .lang-option:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #22c55e;
+        }
+
+        .lang-option.active {
             color: #ffffff;
             font-weight: 600;
+            background: rgba(34, 197, 94, 0.12);
+        }
+
+        .lang-option.active::after {
+            content: '•';
+            color: #22c55e;
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .lang-dropdown.open .lang-menu {
+            visibility: visible;
+            pointer-events: auto;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (min-width: 769px) {
+            .lang-dropdown:hover .lang-menu {
+                visibility: visible;
+                pointer-events: auto;
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .lang-dropdown:hover .lang-arrow {
+                transform: rotate(180deg);
+                color: #22c55e;
+            }
+
+            .lang-dropdown:hover .lang-trigger {
+                border-color: #22c55e;
+                background: rgba(34, 197, 94, 0.08);
+            }
         }
 
         /* --- RESPONSIVE --- */
@@ -159,9 +279,16 @@
 </head>
 
 <body>
-    <div class="utility-lang-switcher" aria-label="Language switcher">
-        <button type="button" class="utility-lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="utility-lang-btn" data-lang="vi">VN</button>
+    <div class="lang-dropdown" id="utilityLangDropdown">
+        <button type="button" class="lang-trigger" id="utilityLangTrigger" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+            <span class="lang-current" id="utilityLangCurrent">EN</span>
+            <span class="lang-arrow">▾</span>
+        </button>
+        <ul class="lang-menu" role="menu">
+            <li role="none"><button type="button" class="lang-option active" data-lang="en" role="menuitem">EN</button></li>
+            <li role="none"><button type="button" class="lang-option" data-lang="vi" role="menuitem">VI</button></li>
+            <li role="none"><button type="button" class="lang-option" data-lang="zh" role="menuitem">简体中文</button></li>
+        </ul>
     </div>
 
     <main class="hero" id="maintenance-section">
@@ -180,6 +307,7 @@
             const COPY = {
                 en: {
                     htmlLang: 'en',
+                    label: 'EN',
                     title: 'Linotech - Page Not Found',
                     heading: 'Page Not Found',
                     desc: 'The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.',
@@ -188,24 +316,43 @@
                 },
                 vi: {
                     htmlLang: 'vi',
+                    label: 'VI',
                     title: 'Linotech - Không tìm thấy trang',
                     heading: 'Không Tìm Thấy Trang',
                     desc: 'Trang bạn đang tìm kiếm có thể đã bị xóa, đổi tên hoặc tạm thời không khả dụng.',
                     btnText: 'Quay về Trang chủ',
                     btnHref: '/vi/'
+                },
+                zh: {
+                    htmlLang: 'zh-CN',
+                    label: '简体中文',
+                    title: 'Linotech - 页面未找到',
+                    heading: '页面未找到',
+                    desc: '您访问的页面可能已被删除、更改名称或暂时不可用。',
+                    btnText: '返回首页',
+                    btnHref: '/zh/'
                 }
             };
 
             function detectInitialLang() {
                 const params = new URLSearchParams(window.location.search);
                 const queryLang = params.get('lang');
-                if (queryLang === 'vi' || queryLang === 'en') return queryLang;
+                if (queryLang === 'vi' || queryLang === 'zh' || queryLang === 'en') return queryLang;
                 const path = window.location.pathname || '';
                 if (path === '/vi' || path.startsWith('/vi/')) return 'vi';
+                if (path === '/zh' || path.startsWith('/zh/')) return 'zh';
                 try {
-                    if (localStorage.getItem('linotech_lang') === 'vi') return 'vi';
+                    const saved = localStorage.getItem('linotech_lang');
+                    if (saved === 'vi' || saved === 'zh' || saved === 'en') return saved;
                 } catch (_) {}
                 return 'en';
+            }
+
+            function closeDropdown() {
+                const dd = document.getElementById('utilityLangDropdown');
+                const trigger = document.getElementById('utilityLangTrigger');
+                if (dd) dd.classList.remove('open');
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
             }
 
             function applyLang(lang) {
@@ -215,26 +362,50 @@
                 const titleEl = document.getElementById('errorTitle');
                 const descEl = document.getElementById('errorDesc');
                 const homeBtn = document.getElementById('homeBtn');
+                const currentEl = document.getElementById('utilityLangCurrent');
                 if (titleEl) titleEl.textContent = t.heading;
                 if (descEl) descEl.textContent = t.desc;
                 if (homeBtn) {
                     homeBtn.textContent = t.btnText;
                     homeBtn.setAttribute('href', t.btnHref);
                 }
-                document.querySelectorAll('.utility-lang-btn[data-lang]').forEach(btn => {
+                if (currentEl) currentEl.textContent = t.label;
+                document.querySelectorAll('.lang-option[data-lang]').forEach(btn => {
                     btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
                 });
             }
 
             document.addEventListener("DOMContentLoaded", () => {
                 const maintenanceSection = document.getElementById('maintenance-section');
+                const dd = document.getElementById('utilityLangDropdown');
+                const trigger = document.getElementById('utilityLangTrigger');
+
                 applyLang(detectInitialLang());
 
-                document.querySelectorAll('.utility-lang-btn[data-lang]').forEach(btn => {
+                if (trigger && dd) {
+                    trigger.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const willOpen = !dd.classList.contains('open');
+                        dd.classList.toggle('open', willOpen);
+                        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                    });
+                }
+
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('#utilityLangDropdown')) closeDropdown();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') closeDropdown();
+                });
+
+                document.querySelectorAll('.lang-option[data-lang]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const lang = btn.getAttribute('data-lang');
                         try { localStorage.setItem('linotech_lang', lang); } catch (_) {}
                         applyLang(lang);
+                        closeDropdown();
                     });
                 });
 

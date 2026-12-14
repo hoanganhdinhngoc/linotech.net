@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>袋鼠云（DTStack）数据与 AI 平台 || Linotech</title>
+    <meta name="description" content="Linotech 分销袋鼠云（DTStack）全栈解决方案，提供业界领先的 Data+AI 平台、数智化应用及多模态数据基础设施。">
+    <link rel="alternate" hreflang="en" href="https://linotech.net/solutions/data-platforms/">
+    <link rel="alternate" hreflang="vi" href="https://linotech.net/vi/solutions/data-platforms/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://linotech.net/zh/solutions/data-platforms/">
+    <link rel="alternate" hreflang="x-default" href="https://linotech.net/solutions/data-platforms/">
+    <link rel="stylesheet" href="../../../common/style.css?v=20261214zh">
+    
+    <style>
+        /* --- DTSTACK PAGE SPECIFIC STYLES --- */
+        .hero {
+            height: 80vh; min-height: 500px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px; box-sizing: border-box;
+            background: radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.15), rgba(139, 92, 246, 0.1) 40%, transparent 70%);
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; letter-spacing: -1px; font-weight: 600; line-height: 1.1;}
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin-bottom: 40px; }
+
+        /* --- GLOW EFFECTS --- */
+        .glow-left { position: absolute; top: 10%; left: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(37, 99, 235, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .glow-right { position: absolute; top: 10%; right: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(139, 92, 246, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .content-relative { position: relative; z-index: 1; }
+
+        /* --- SOLUTIONS GRID --- */
+        .solutions-grid {
+            display: grid; gap: 25px; margin-top: 50px;
+        }
+        .solutions-grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .solutions-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .solutions-grid-2 { grid-template-columns: repeat(2, 1fr); } /* Mới thêm cho Use Cases 2x2 */
+        
+        .solution-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 40px 30px; transition: all 0.3s ease;
+            display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .solution-card:hover {
+            transform: translateY(-10px); background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary-blue); box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+        }
+        .solution-card h3 { color: var(--text-light); font-size: 1.5rem; margin-bottom: 15px; line-height: 1.3;}
+        .solution-card p { color: var(--text-muted); font-size: 1rem; margin: 0; line-height: 1.6;}
+        .solution-card img.use-case-img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
+
+        /* --- CERTIFICATES & PARTNERSHIP --- */
+        .cert-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px;
+        }
+        .cert-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 30px; text-align: center;
+        }
+        .cert-card img {
+            max-width: 100%; height: auto; border-radius: 10px; margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .cert-card h4 { color: var(--primary-blue); font-size: 1.2rem; margin-bottom: 5px;}
+        .cert-card p { color: var(--text-muted); font-size: 0.95rem; margin: 0;}
+
+        /* --- RESELLERS LOGO GRID --- */
+        .reseller-grid {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 40px;
+        }
+        .reseller-item {
+            text-align: center; width: 220px;
+        }
+        .reseller-logo {
+            width: 220px; height: 120px; background: var(--bg-card);
+            border-radius: 20px; margin: 0 auto 15px auto; display: flex;
+            align-items: center; justify-content: center; border: 1px solid var(--border-color);
+            padding: 15px 30px; box-sizing: border-box; transition: all 0.3s ease;
+        }
+        .reseller-logo:hover {
+            border-color: var(--primary-blue);
+            background: rgba(255,255,255,0.05);
+        }
+        .reseller-logo img {
+            max-width: 100%; max-height: 100%; object-fit: contain;
+        }
+        .reseller-name { font-size: 1rem; font-weight: 500; color: var(--text-light); }
+
+        /* --- CALL TO ACTION --- */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(139, 92, 246, 0.2));
+            border: 1px solid var(--primary-blue); border-radius: 30px;
+            padding: 60px 40px; text-align: center; margin-top: 80px;
+        }
+        .cta-banner h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-banner p { font-size: 1.1rem; color: #e2e8f0; max-width: 600px; margin: 0 auto 30px auto; }
+
+        @media (max-width: 992px) {
+            .solutions-grid-4, .solutions-grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .cert-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .cert-grid { grid-template-columns: 1fr; }
+            
+            /* Thu gọn khoảng cách và padding trên điện thoại để tối ưu chiều dọc */
+            .solutions-grid { gap: 15px; margin-top: 30px; }
+            .solutions-grid-4, .solutions-grid-3, .solutions-grid-2 { grid-template-columns: 1fr; }
+            .solution-card { padding: 25px 20px; }
+            .solution-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+            .solution-card p { font-size: 0.95rem; }
+            .solution-card img.use-case-img { height: 160px; margin-bottom: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THIẾT LẬP ROOT PATH (Lùi 3 cấp thư mục) -->
+    <script>window.ROOT_PATH = '../../../'; window.SITE_LANG = 'zh'; window.PAGE_PATH = 'solutions/data-platforms/';</script>
+
+    <div id="header-placeholder"></div>
+
+    <main style="padding-top: 80px;">
+        <!-- SEGMENT 1: HERO & DTSTACK INTRO -->
+        <section class="hero">
+            <h1>数据 + AI 生产力平台</h1>
+            <p>携手领先的数据智能平台厂商袋鼠云（DTStack），为企业提供全面的数智化应用与现代数据基础设施，释放数据要素潜能。</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#dtstack-solutions" class="btn btn-outline">探索核心能力</a>
+                <a href="#connect-section" class="btn btn-green">预约产品演示</a>
+            </div>
+        </section>
+
+        <!-- SEGMENT 2: FEATURES & VISUALS -->
+        <section id="dtstack-solutions" class="section-container">
+            <h2 class="section-title" style="margin-bottom: 15px;">企业级数智基础设施</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.15rem;">
+                袋鼠云（DTStack）专注空间智能、数据智能与坚实的数据基础设施建设，帮助企业消除数据孤岛，全面提速 AI 智能化转型。
+            </p>
+            
+            <div class="solutions-grid solutions-grid-4">
+                <div class="solution-card">
+                    <h3>多模态数据平台</h3>
+                    <p>融合结构化与非结构化数据，依托分布式存储与 AI 技术实现跨模态关联、特征提取及企业级数据隐私保护。</p>
+                </div>
+                <div class="solution-card">
+                    <h3>轻量级数据平台</h3>
+                    <p>全面支持 StarRocks 与 Doris 等高性能 MPP 架构，计算与存储资源独立弹性扩展，兼具灵活度与高性价比。</p>
+                </div>
+                <div class="solution-card">
+                    <h3>AIWorks（智能体平台）</h3>
+                    <p>为企业提供安全可控、灵活扩展的 AI Agent 开发能力，支持可视化编排及私有化场景下的多模型协同部署。</p>
+                </div>
+                <div class="solution-card">
+                    <h3>AIMetrics（智能指标平台）</h3>
+                    <p>以指标为核心的智能决策中枢，支持端到端指标血缘追踪与智能根因定位分析，彻底告别"黑盒"式商业决策。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 3: PROBLEMS SOLVED & STRENGTHS -->
+        <section class="section-container">
+            <div class="glow-left"></div>
+            <div class="content-relative">
+                <h2 class="section-title">行业领先实力与全球影响</h2>
+                <div class="cert-grid" style="align-items: center; margin-bottom: 40px; grid-template-columns: 1fr 1fr;">
+                    <div>
+                        <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 20px;">服务全球 5,000+ 家行业客户</h3>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; text-align: justify;">
+                            袋鼠云（DTStack）通过统一的数据合规治理框架，整合数据分级分类、脱敏加密与细粒度权限审计，系统化破解复杂治理难题，彻底摆脱异构系统集成负担，保障全链路安全合规运营。
+                        </p>
+                        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; text-align: justify;">
+                            弹性多云部署架构全面兼容 AWS、Azure 与 GCP，从容应对跨区域复杂网络环境，助力企业业务快速向全球扩展。
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; list-style-type: square; padding-left: 20px; text-align: justify;">
+                            <li><strong>国家级专精特新"小巨人"企业</strong>，并通过 CMMI 5 级国际权威认证。</li>
+                            <li><strong>200+</strong> 项发明专利与核心软件著作权积累。</li>
+                            <li><strong>行业全覆盖：</strong> 深入 50+ 垂直行业，服务众多世界 500 强及中国 500 强企业。</li>
+                        </ul>
+                    </div>
+                    <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <img src="../../../cdn/images/dtstack-intro.png" alt="DTStack 平台核心实力" style="width: 100%; height: auto; display: block;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 3.5: DATA+AI BUSINESS LANDSCAPE (NEW) -->
+        <section class="section-container">
+            <div class="glow-right"></div>
+            <div class="content-relative">
+                <h2 class="section-title">Data+AI 业务全景架构</h2>
+                <div class="cert-grid" style="align-items: center; margin-bottom: 40px; grid-template-columns: 1fr 1fr; gap: 40px;">
+                    <!-- Ảnh Landscape bên trái -->
+                    <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color);">
+                        <img src="../../../cdn/images/data-ai-business-landscape.png" alt="Data+AI 业务全景图" style="width: 100%; height: auto; display: block;">
+                    </div>
+                    <!-- Nội dung phân tích bên phải -->
+                    <div>
+                        <h3 style="font-size: 2rem; color: #22c55e; margin-bottom: 20px;">
+                            数据中台架构旨在打通全域数据访问与高效价值萃取。
+                        </h3>
+                        <ul style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; list-style-type: square; padding-left: 20px; text-align: justify;">
+                            <li><strong>计算存储平台：</strong> 集成 Hadoop、Kafka、Flink 与 Spark 等分布式引擎，全面汇聚并处理全业务、多终端数据。</li>
+                            <li><strong>数据开发平台：</strong> 提供离线开发、实时计算与算法建模一体化工具，大幅提升数据处理与挖掘效率。</li>
+                            <li><strong>数据资产平台：</strong> 保障数据质量，统一标准数据模型，并精细管理元数据、数据血缘与访问权限。</li>
+                            <li><strong>数据服务平台：</strong> 通过标准 API 服务、标签工厂与可视化引擎输出业务价值，支撑精准营销与智慧运营。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 4: USE CASES (Chuyển sang 2x2 Layout) -->
+        <section class="section-container">
+            <div class="glow-left" style="width: 70%;height: 67%;"></div>
+            <div class="content-relative">
+                <h2 class="section-title" style="margin-bottom: 15px;">行业数智转型实践</h2>
+                <p style="text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 1.15rem;">跨行业真实部署案例，全面展示袋鼠云（DTStack）释放数据要素价值的实践成果。</p>
+                
+                <div class="solutions-grid solutions-grid-2">
+                    <div class="solution-card">
+                        <img src="../../../cdn/images/advance-manufacturing.jpg" alt="先进制造行业案例" class="use-case-img">
+                        <h3>先进制造</h3>
+                        <p><strong>业务挑战：</strong>集团组织架构庞大复杂，急需跨部门多维度经营洞察。<br><br><strong>解决方案：</strong>构建全新集团级数据中台架构，实现全域数据汇聚治理，全面监测设备健康度与产线人员效能，获一汽集团、吉利控股等行业龙头广泛采用。</p>
+                    </div>
+                    <div class="solution-card">
+                        <img src="../../../cdn/images/real-estate.jpg" alt="房地产行业案例" class="use-case-img">
+                        <h3>智慧地产</h3>
+                        <p><strong>业务挑战：</strong>案场、营销、物业与销售系统数据彼此割裂分散。<br><br><strong>解决方案：</strong>建设以客户为中心的数据中台，打通线上线下全渠道数据构建精准客户与经纪人画像，实现精准营销与智慧运营降本增效，成功服务绿城集团、富力地产等头部房企。</p>
+                    </div>
+                    <div class="solution-card">
+                        <img src="../../../cdn/images/finance-industry.jpg" alt="金融行业案例" class="use-case-img">
+                        <h3>金融科技</h3>
+                        <p><strong>业务挑战：</strong>需兼顾交易风险实时识别与严苛的监管合规报送要求。<br><br><strong>解决方案：</strong>落地智能风控系统用于交易反欺诈与贷后动态监测，同时建设监管合规数据集市支撑数据资产报送，服务中国平安、中信银行等知名金融机构。</p>
+                    </div>
+                    <div class="solution-card">
+                        <img src="../../../cdn/images/university-research.jpg" alt="高校与科研案例" class="use-case-img">
+                        <h3>高校与科研机构</h3>
+                        <p><strong>业务挑战：</strong>海量的教学、科研、校务及学生数据格式异构、高度碎片化。<br><br><strong>解决方案：</strong>部署一体化高校数据中台，统一全校数据标准并赋能智慧校园建设，成功服务浙江大学、中山大学等顶尖高等学府。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEGMENT 5: CONTACT CTA -->
+        <section class="section-container" style="padding-top: 0;">
+            <div class="cta-banner">
+                <h2>全面释放您的数据资产价值</h2>
+                <p>Linotech 为袋鼠云（DTStack）先进的数据与 AI 平台提供端到端咨询与交付服务。立即联系我们的专家团队，开启您的数智化转型之旅。</p>
+                <a href="#connect-section" class="btn btn-green" style="padding: 18px 45px; font-size: 1.1rem;">联系技术专家 &rarr;</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- KÉO FORM LIÊN HỆ & FOOTER TỪ THƯ MỤC COMMON -->
+    <div id="connect-placeholder"></div>
+    <div id="footer-placeholder"></div>
+
+    <script src="../../../common/main.js?v=20261214zh"></script>
+
+</body>
+</html>

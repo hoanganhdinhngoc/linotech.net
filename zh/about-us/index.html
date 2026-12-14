@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - Linotech</title>
+    <meta name="description" content="关于 Linotech —— 连接中国前沿企业级 IT 解决方案与越南市场的战略技术桥梁。">
+    <link rel="alternate" hreflang="en" href="https://linotech.net/about-us/">
+    <link rel="alternate" hreflang="vi" href="https://linotech.net/vi/about-us/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://linotech.net/zh/about-us/">
+    <link rel="alternate" hreflang="x-default" href="https://linotech.net/about-us/">
+    <link rel="stylesheet" href="../../common/style.css?v=20261214zh">
+    
+    <style>
+        /* ==========================================================================
+           CSS ĐẶC THÙ RIÊNG CHO TRANG ABOUT US
+        ========================================================================== */
+
+        /* --- GLOW EFFECTS --- */
+        .glow-left { position: absolute; top: 10%; left: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(34, 197, 94, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .glow-right { position: absolute; top: 10%; right: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(37, 99, 235, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .content-relative { position: relative; z-index: 1; }
+
+        /* --- SECTION 1: HERO ABOUT US --- */
+        .hero {
+            width: 100%; min-height: 100vh; height: auto;      
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            padding: 120px 20px 60px; box-sizing: border-box;
+            background: radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.15), rgba(37, 99, 235, 0.1) 40%, transparent 70%);
+            position: relative;
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; letter-spacing: -1px; font-weight: 600; line-height: 1.1; position: relative; z-index: 1;}
+        .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 900px; margin-bottom: 0; text-align: center; line-height: 1.8; position: relative; z-index: 1;}
+
+        /* --- SECTION 2: NUMBERS / STATS --- */
+        .stats-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 30px 20px; text-align: center;
+            display: flex; flex-direction: column; align-items: center;
+            backdrop-filter: blur(5px); transition: transform 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-icon-wrapper {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(255,255,255,0.05); display: flex; justify-content: center; align-items: center;
+            margin-bottom: 15px; border: 1px solid var(--border-color); color: var(--text-light);
+        }
+        .stat-icon-wrapper svg { width: 22px; height: 22px; fill: currentColor; }
+        .stat-card .stat-number { font-size: 2.2rem; font-weight: 600; color: #ffffff; line-height: 1; margin-bottom: 8px; }
+        .stat-card .stat-title { font-size: 1.1rem; font-weight: 500; margin-bottom: 8px; color: var(--primary-green); }
+        .stat-card p { margin: 0; font-size: 0.95rem; font-weight: 300; color: var(--text-muted); line-height: 1.4; }
+
+        /* --- SECTION 3: KEY SOLUTIONS & CORE STRENGTHS --- */
+        .strengths-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .strength-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border: 1px solid var(--border-color); border-radius: 20px; padding: 30px;
+            display: flex; flex-direction: column; justify-content: center;
+            position: relative; overflow: hidden; transition: all 0.3s ease;
+        }
+        .strength-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+            background: var(--primary-blue); opacity: 0.5; transition: opacity 0.3s;
+        }
+        .strength-card:hover { border-color: rgba(255, 255, 255, 0.2); }
+        .strength-card:hover::before { opacity: 1; background: var(--primary-green); }
+        .strength-card h3 { font-size: 1.4rem; margin-bottom: 10px; color: #ffffff; }
+        .strength-card p { font-size: 0.95rem; color: var(--text-muted); margin: 0; line-height: 1.5;}
+
+        /* --- SECTION 5: CERTIFICATIONS --- */
+        .cert-section { overflow: hidden; position: relative; } 
+        .cert-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; /* Chuyển thành 3 cột */
+            margin: 0 auto; 
+            align-items: stretch; 
+        }
+        .cert-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 30px; padding: 30px; text-align: center;
+            display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
+            backdrop-filter: blur(5px); transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .cert-card:hover {
+            transform: translateY(-5px); border-color: var(--primary-green);
+        }
+        .cert-image {
+            width: 100%; max-width: 300px; height: auto;
+            border-radius: 10px; margin-bottom: 25px;
+            object-fit: contain;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .cert-title { font-size: 1.2rem; font-weight: 500; color: #ffffff; margin-bottom: 10px; }
+        .cert-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+
+        /* --- SECTION 6: SOLUTION PARTNERS (CAROUSEL) --- */
+        .partners-section { overflow: hidden; position: relative; padding: 60px 0; }
+        .partners-track-wrapper {
+            width: 100%; overflow: hidden; position: relative;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .partners-track {
+            display: flex; gap: 40px; width: max-content;
+            cursor: grab; /* Trỏ chuột hình bàn tay */
+            user-select: none; /* Tránh bôi đen khi kéo */
+            -webkit-user-select: none;
+        }
+        .partners-track:active {
+            cursor: grabbing; /* Bàn tay nắm lại khi đang kéo */
+        }
+
+        .partner-item { text-align: center; width: 220px; flex-shrink: 0; }
+        .partner-logo {
+            width: 220px; height: 120px; background: var(--bg-card);
+            border-radius: 20px; margin: 0 auto 15px auto; display: flex;
+            align-items: center; justify-content: center; border: 1px solid var(--border-color);
+            padding: 15px 30px; box-sizing: border-box; transition: all 0.3s ease;
+        }
+        .partner-logo:hover { border-color: var(--primary-green); background: rgba(255,255,255,0.05); }
+        .partner-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .partner-name { font-size: 1rem; font-weight: 500; color: var(--text-light); }
+
+        /* ==========================================================================
+           RESPONSIVE ĐẶC THÙ CHO TRANG ABOUT US
+        ========================================================================== */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1rem; }
+            .stats-grid-3 { grid-template-columns: 1fr; gap: 15px;}
+            .strengths-grid { grid-template-columns: 1fr; }
+            .cert-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } /* 2 cột trên Tablet */
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding-top: 100px; padding-bottom: 60px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { text-align: justify; }
+
+            .stat-card { 
+                flex-direction: row; text-align: left; align-items: center; 
+                padding: 15px 20px; gap: 20px; border-radius: 15px;
+            }
+            .stat-icon-wrapper { margin-bottom: 0; width: 45px; height: 45px; flex-shrink: 0; }
+            .stat-content { display: flex; flex-direction: column; }
+            .stat-card .stat-number { font-size: 1.8rem; margin-bottom: 0; }
+            .stat-card .stat-title { font-size: 1rem; margin-bottom: 0; }
+            .stat-card p { font-size: 0.85rem; line-height: 1.2; }
+            
+            .cert-grid { grid-template-columns: 1fr; } /* 1 cột trên Mobile */
+            .cert-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <script>window.ROOT_PATH = '../../'; window.SITE_LANG = 'zh'; window.PAGE_PATH = 'about-us/';</script>
+
+    <!-- HEADER PLACEHOLDER -->
+    <div id="header-placeholder"></div>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="glow-left"></div>
+            <div class="glow-right"></div>
+            <h1>关于 Linotech</h1>
+            <p>Linotech 是一家专注于中越科技合作的战略技术桥梁型企业，主营将中国领先的信息技术解决方案引入越南市场。我们的核心理念源于持续创新，致力于为本地企业提供前沿、可扩展且高度优化成本的数字化基础设施。在商业价值之外，我们更怀抱推动行业与社会发展的使命——加速越南数字化进程，消除企业运营摩擦，构建稳健开放的技术生态，让不同规模的企业都能自信迈向未来。</p>
+        </section>
+
+        <!-- STATS SECTION -->
+        <section class="section-container">
+            <div class="content-relative">
+                <div class="stats-grid-3">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">80%</div>
+                            <div class="stat-title">交付效率提升</div>
+                            <p>显著缩短企业技术升级与数字化转型项目的落地周期。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-title">本地化支持</div>
+                            <p>由越南本地资深技术专家团队提供全天候贴身技术服务。</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">#1</div>
+                            <div class="stat-title">战略合作伙伴</div>
+                            <p>ZStack、UCloud、ByteDance、可道云（KOD Cloud）、袋鼠云（DTStack）、南京熊猫等中国领先科技厂商的授权分销商。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 KEY SOLUTIONS SECTION -->
+        <section class="section-container" id="key-solutions">
+            <div class="glow-right"></div>
+            <div class="content-relative">
+                <h2 class="section-title">核心解决方案</h2>
+                <div class="strengths-grid">
+                    <div class="strength-card">
+                        <h3>ZStack 云平台（IaaS/PaaS）</h3>
+                        <p>新一代企业级云计算架构，以平滑体验与显著成本优势全面替代传统欧美厂商方案，彻底摆脱供应商锁定。</p>
+                    </div>
+                    <div class="strength-card">
+                        <h3>IOC 智能运营中心</h3>
+                        <p>面向企业园区与智慧城市的智能监控和实时指挥大屏方案，融合 AI 分析能力助力快速精准决策。</p>
+                    </div>
+                    <div class="strength-card">
+                        <h3>数据平台</h3>
+                        <p>大数据与湖仓一体（Data Lakehouse）解决方案，通过卓越的分析与治理能力充分释放企业数据资产价值。</p>
+                    </div>
+                    <div class="strength-card">
+                        <h3>IT 咨询与实施服务</h3>
+                        <p>由持证本地架构师团队提供从规划咨询、部署实施到运维保障的全流程服务，确保数字化转型平稳落地。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE STRENGTHS SECTION -->
+        <section class="section-container" id="core-strengths">
+            
+            <div class="content-relative">
+                <h2 class="section-title">核心竞争优势</h2>
+                <div class="strengths-grid">
+                    <div class="strength-card">
+                        <h3>经实战验证的企业级品质</h3>
+                        <p>严格甄选并分销在亚洲头部科技生态中承载过海量高并发业务、稳定可靠的成熟解决方案。</p>
+                    </div>
+                    <div class="strength-card">
+                        <h3>显著优化总体拥有成本</h3>
+                        <p>在保障高性能的同时，为企业提供远低于传统欧美厂商的总体拥有成本（TCO）。</p>
+                    </div>
+                    <div class="strength-card">
+                        <h3>原生本地化工程团队</h3>
+                        <p>越南本地专属技术团队提供面对面一线支持，打通语言与技术壁垒，加快项目交付速度。</p>
+                    </div>
+                    <div class="strength-card">
+                        <h3>灵活开放的技术架构</h3>
+                        <p>坚持开放解耦的架构标准，随业务成长平滑演进，避免受限于封闭式技术绑定的风险。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CERTIFICATIONS SECTION (3 Chứng chỉ) -->
+        <section class="section-container cert-section" id="certifications">
+            <div class="glow-left"></div>
+            <div class="content-relative">
+                <h2 class="section-title">专业资质认证</h2>
+                
+                <div class="cert-grid">
+                    <div class="cert-card">
+                        <img src="../../cdn/images/zccc-cert-hoanganh.png" alt="ZCCC 认证证书" class="cert-image" onerror="this.src='https://via.placeholder.com/600x400/090830/ffffff?text=ZCCC+Certificate'">
+                        <div class="cert-title">ZCCC 认证专家</div>
+                        <p class="cert-desc">ZStack 云计算官方专家认证，充分印证团队在部署和运维可扩展 ZStack 云架构方面的深厚实力。</p>
+                    </div>
+                    
+                    <div class="cert-card">
+                        <img src="../../cdn/images/zcct-cert-huy.jpeg" alt="ZCCT 认证证书 1" class="cert-image" onerror="this.src='https://via.placeholder.com/600x400/090830/ffffff?text=ZCCT+Certificate+1'">
+                        <div class="cert-title">ZCCT 认证技术专家</div>
+                        <p class="cert-desc">ZStack 云计算技术专家认证，体现我们为客户提供专业架构咨询与标准化技术交付的能力。</p>
+                    </div>
+
+                    <div class="cert-card">
+                        <img src="../../cdn/images/zcct-cert-anh.jpeg" alt="ZCCT 认证证书 2" class="cert-image" onerror="this.src='https://via.placeholder.com/600x400/090830/ffffff?text=ZCCT+Certificate+2'">
+                        <div class="cert-title">ZCCT 认证技术专家</div>
+                        <p class="cert-desc">ZStack 云计算技术专家认证，体现我们为客户提供专业架构咨询与标准化技术交付的能力。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUTION PARTNERS (CAROUSEL) -->
+        <section class="section-container partners-section" id="solution-partners">
+            <div class="content-relative">
+                <h2 class="section-title">生态解决方案伙伴</h2>
+                
+                <div class="partners-track-wrapper">
+                    <div class="partners-track" id="partnersTrack">
+                        <!-- Bản Gốc (Original Set) -->
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/byteplus.png" alt="Byte Plus" ></div><div class="partner-name">Byte Plus</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/chenpushen.png" alt="CPS Company"></div><div class="partner-name">CPS Company</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/dtstack.png" alt="DTStack"></div><div class="partner-name">DTStack</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/kodcloud.png" alt="KodCloud"></div><div class="partner-name">KodCloud</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/nanjingpanda.png" alt="Nanjing Panda"></div><div class="partner-name">Nanjing Panda</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/sensordata.png" alt="Sensor Data"></div><div class="partner-name">Sensor Data</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/ucloud.png" alt="UCloud"></div><div class="partner-name">UCloud</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/unv.png" alt="Uniview"></div><div class="partner-name">Uniview</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/zstack.png" alt="ZStack"></div><div class="partner-name">ZStack</div></div>
+
+                        <!-- Bản Sao (Duplicated Set) để Carousel chạy vòng lặp mượt mà -->
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/byteplus.png" alt="Byte Plus" ></div><div class="partner-name">Byte Plus</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/chenpushen.png" alt="CPS Company"></div><div class="partner-name">CPS Company</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/dtstack.png" alt="DTStack"></div><div class="partner-name">DTStack</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/kodcloud.png" alt="KodCloud"></div><div class="partner-name">KodCloud</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/nanjingpanda.png" alt="Nanjing Panda"></div><div class="partner-name">Nanjing Panda</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/sensordata.png" alt="Sensor Data"></div><div class="partner-name">Sensor Data</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/ucloud.png" alt="UCloud"></div><div class="partner-name">UCloud</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/unv.png" alt="Uniview"></div><div class="partner-name">Uniview</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/zstack.png" alt="ZStack"></div><div class="partner-name">ZStack</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CONNECT & FOOTER PLACEHOLDERS -->
+    <div id="connect-placeholder"></div>
+    <div id="footer-placeholder"></div>
+
+    <script src="../../common/main.js?v=20261214zh"></script>
+
+    <!-- JAVASCRIPT XỬ LÝ DỪNG CAROUSEL TRÊN ĐIỆN THOẠI -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('partnersTrack');
+            if (!track) return;
+
+            const NORMAL_SPEED = 1;        // Tốc độ trượt bình thường (Pixel / Khung hình)
+            const ACCELERATION = 0.02;     // Gia tốc (Số càng nhỏ, tăng tốc càng từ từ và êm ái)
+            const RESUME_DELAY = 1000;     // Độ trễ 1 giây (1000ms) trước khi chạy lại
+
+            let currentX = 0;
+            let isDragging = false;
+            let startX = 0;
+            let isHovered = false;
+            let isPaused = false;
+            let currentSpeed = NORMAL_SPEED;
+            let resumeTimeout = null;
+
+            // Ngăn trình duyệt bắt sự kiện kéo file/ảnh mặc định
+            track.addEventListener('dragstart', (e) => e.preventDefault());
+
+            // --- ĐỘNG CƠ RENDER (CHẠY 60 FPS) ---
+            function animate() {
+                // Xử lý gia tốc khi đang không bị tạm dừng
+                if (!isPaused && !isDragging && !isHovered) {
+                    if (currentSpeed < NORMAL_SPEED) {
+                        currentSpeed += ACCELERATION;
+                        if (currentSpeed > NORMAL_SPEED) currentSpeed = NORMAL_SPEED;
+                    }
+                } else {
+                    currentSpeed = 0;
+                }
+
+                // Nếu user đang không kéo, thì cho nó tự trượt
+                if (!isDragging) {
+                    currentX -= currentSpeed;
+                }
+
+                // Xử lý vòng lặp vô tận mượt mà (Dịch chuyển nửa quãng đường)
+                const halfWidth = track.scrollWidth / 2;
+                
+                while (currentX <= -halfWidth) {
+                    currentX += halfWidth; // Trượt về cuối thì warp lại
+                }
+                while (currentX > 0) {
+                    currentX -= halfWidth; // Kéo giật ngược lại thì warp lên
+                }
+
+                track.style.transform = `translateX(${currentX}px)`;
+                requestAnimationFrame(animate);
+            }
+
+            // Bắt đầu nhịp tim của vòng lặp
+            requestAnimationFrame(animate);
+
+            // --- HÀM XỬ LÝ ĐỘ TRỄ TRƯỚC KHI TĂNG TỐC ---
+            function scheduleResume() {
+                clearTimeout(resumeTimeout);
+                isPaused = true;
+                resumeTimeout = setTimeout(() => {
+                    // Nếu vẫn đang không bị hover hay click thì mới cho phép chạy lại
+                    if (!isHovered && !isDragging) {
+                        isPaused = false;
+                        currentSpeed = 0; // Đưa vận tốc về 0 để ép nó chạy hàm ACCELERATION
+                    }
+                }, RESUME_DELAY);
+            }
+
+            // --- XỬ LÝ SỰ KIỆN KÉO THẢ (DRAG & DROP) ---
+            function startDrag(e) {
+                isDragging = true;
+                isPaused = true;
+                currentSpeed = 0;
+                clearTimeout(resumeTimeout);
+                startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+            }
+
+            function moveDrag(e) {
+                if (!isDragging) return;
+                const x = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+                const walk = x - startX;
+                currentX += walk;
+                startX = x;
+            }
+
+            function endDrag() {
+                if (!isDragging) return;
+                isDragging = false;
+                scheduleResume(); // Kích hoạt bộ đếm khi nhấc tay/chuột ra
+            }
+
+            // 1. Gắn sự kiện Chuột (Desktop)
+            track.addEventListener('mousedown', startDrag);
+            window.addEventListener('mousemove', moveDrag); // Gắn vào window để kéo chuột lẹm ra ngoài vẫn ăn
+            window.addEventListener('mouseup', endDrag);
+
+            // 2. Gắn sự kiện Hover (Desktop)
+            track.addEventListener('mouseenter', () => {
+                isHovered = true;
+                isPaused = true;
+                currentSpeed = 0;
+                clearTimeout(resumeTimeout); // Xóa đếm ngược nếu vô tình chĩa chuột vào lại
+            });
+
+            track.addEventListener('mouseleave', () => {
+                isHovered = false;
+                if (!isDragging) scheduleResume(); // Chuột rút đi thì kích hoạt bộ đếm
+            });
+
+            // 3. Gắn sự kiện Chạm (Mobile/Tablet)
+            track.addEventListener('touchstart', startDrag, { passive: true });
+            window.addEventListener('touchmove', moveDrag, { passive: true });
+            window.addEventListener('touchend', endDrag);
+        });
+    </script>
+</body>
+</html>

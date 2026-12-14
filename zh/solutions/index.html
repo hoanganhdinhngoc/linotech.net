@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全栈企业级解决方案 || Linotech</title>
+    <meta name="description" content="探索 Linotech 核心企业级解决方案体系：ZStack 云平台、袋鼠云（DTStack）数据平台以及 IOC 智能运营中心与 CIM 数字孪生平台。">
+    <link rel="alternate" hreflang="en" href="https://linotech.net/solutions/">
+    <link rel="alternate" hreflang="vi" href="https://linotech.net/vi/solutions/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://linotech.net/zh/solutions/">
+    <link rel="alternate" hreflang="x-default" href="https://linotech.net/solutions/">
+    <link rel="stylesheet" href="../../common/style.css?v=20261214zh">
+    
+    <style>
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 70vh; min-height: 500px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 0 20px; box-sizing: border-box; position: relative; overflow: hidden;
+            background: radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.15), transparent 70%);
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; letter-spacing: -1px; font-weight: 600; line-height: 1.1; z-index: 1;}
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 800px; margin-bottom: 40px; z-index: 1;}
+        
+        /* --- GLOW EFFECTS --- */
+        .glow-left { position: absolute; top: 10%; left: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(34, 197, 94, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .glow-right { position: absolute; top: 10%; right: -15%; width: 50%; height: 80%; background: radial-gradient(circle at center, rgba(37, 99, 235, 0.12), transparent 70%); pointer-events: none; z-index: 0; }
+        .content-relative { position: relative; z-index: 1; }
+
+        /* --- STRATEGIC PARTNERSHIP & DEPLOYMENT CAPACITY --- */
+        .capacity-box {
+            background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(0,0,0,0.2));
+            border: 1px solid var(--border-color);
+            border-radius: 30px; padding: 60px; margin-bottom: 80px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px); text-align: center;
+        }
+        .capacity-box h2 { font-size: 2.2rem; margin-bottom: 20px; color: var(--primary-green); }
+        .capacity-box p { font-size: 1.1rem; color: #e2e8f0; line-height: 1.7; max-width: 900px; margin: 0 auto 20px auto; text-align: justify;}
+
+        /* --- ZIGZAG SOLUTION SHOWCASE (PHÁ CÁCH) --- */
+        .solution-showcase {
+            display: flex; align-items: center; gap: 60px; margin-bottom: 100px;
+        }
+        .solution-showcase.reverse { flex-direction: row-reverse; }
+        
+        .showcase-content { flex: 1; }
+        .showcase-content h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--text-light); line-height: 1.2; }
+        .showcase-content p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; line-height: 1.6; }
+        
+        /* Grid tính năng nhỏ bên trong content */
+        .feature-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 35px; }
+        .chip {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border-color);
+            padding: 15px 20px; border-radius: 12px; font-size: 0.95rem;
+            border-left: 3px solid var(--primary-blue); transition: all 0.3s;
+        }
+        .chip:hover { background: rgba(255,255,255,0.1); border-left-color: var(--primary-green); }
+        .chip h4 { margin: 0 0 5px 0; color: #fff; font-size: 1.05rem;}
+        .chip span { color: var(--text-muted); font-size: 0.9rem;}
+
+        /* Grid hình ảnh sinh động */
+        .showcase-visuals {
+            flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; position: relative;
+        }
+        .visual-img {
+            width: 100%; height: 220px; object-fit: cover; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1); transition: transform 0.4s ease;
+        }
+        .visual-img:hover { transform: scale(1.05); z-index: 2; position: relative; box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
+        .visual-img.large { grid-column: span 2; height: 280px; }
+
+        /* --- SECTION: SOLUTION PARTNERS (CAROUSEL) --- */
+        .partners-section { overflow: hidden; position: relative; padding: 50px 0; }
+        .partners-track-wrapper {
+            width: 100%; overflow: hidden; position: relative;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .partners-track {
+            display: flex; gap: 40px; width: max-content; cursor: grab;
+            user-select: none; -webkit-user-select: none;
+        }
+        .partners-track:active { cursor: grabbing; }
+        .partner-item { text-align: center; width: 220px; flex-shrink: 0; }
+        .partner-logo {
+            width: 220px; height: 120px; background: var(--bg-card);
+            border-radius: 20px; margin: 0 auto 15px auto; display: flex;
+            align-items: center; justify-content: center; border: 1px solid var(--border-color);
+            padding: 15px 30px; box-sizing: border-box; transition: all 0.3s ease;
+        }
+        .partner-logo:hover { border-color: var(--primary-green); background: rgba(255,255,255,0.05); }
+        .partner-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .partner-name { font-size: 1rem; font-weight: 500; color: var(--text-light); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .solution-showcase, .solution-showcase.reverse { flex-direction: column; gap: 40px; }
+            .capacity-box { padding: 40px 30px; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .feature-chips { grid-template-columns: 1fr; }
+            .showcase-visuals { grid-template-columns: 1fr; }
+            .visual-img.large { grid-column: span 1; height: 200px; }
+            .visual-img { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THIẾT LẬP ROOT PATH (Lùi 2 cấp thư mục) -->
+    <script>window.ROOT_PATH = '../../'; window.SITE_LANG = 'zh'; window.PAGE_PATH = 'solutions/';</script>
+
+    <div id="header-placeholder"></div>
+
+    <main style="padding-top: 80px;">
+        
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="glow-left"></div>
+            <div class="glow-right"></div>
+            <h1>赋能数字化未来</h1>
+            <p>探索 Linotech 完备的企业级技术架构体系。从高可用云计算基础设施、企业级数据平台，到面向智慧城市的智能运营中心，我们为您的下一阶段业务增长夯实数字底座。</p>
+            <a href="#core-capacity" class="btn btn-green" style="padding: 15px 35px; font-size: 1.1rem; z-index: 1;">探索技术生态 &rarr;</a>
+        </section>
+
+        <section class="section-container" id="core-capacity">
+            <!-- NĂNG LỰC TRIỂN KHAI & ĐỐI TÁC -->
+            <div class="capacity-box content-relative">
+                <h2>连接亚洲科技领军企业与越南市场</h2>
+                <p>
+                    Linotech 不仅是产品分销商，更是专注连接中国顶尖科技先锋与充满活力的越南市场的战略桥梁。我们与 <strong>ZStack、袋鼠云（DTStack）、深圳市辰普森信息技术有限公司（CPS）以及 BytePlus</strong> 等行业领军厂商建立了深度稳定的战略合作关系。
+                </p>
+                <p>
+                    通过与上述头部厂商的紧密协同，Linotech 将经过大规模实践检验、高弹性扩展且高度优化成本的技术架构引入越南本地企业。依托持有 ZCCC 与 ZCCT 国际认证的越南本地工程团队，我们保障无障碍本地化落地，跨越技术与语言障碍，为最复杂的 IT 转型项目提供持续稳定的 <strong>L1/L2 级技术支持</strong>、定制化架构咨询与高质量交付。
+                </p>
+            </div>
+
+            <!-- 1. ZSTACK SOLUTIONS -->
+            <div class="solution-showcase">
+                <div class="showcase-content">
+                    <p style="color: var(--primary-blue); font-weight: 600; margin-bottom: 10px; text-transform: uppercase;">云基础设施</p>
+                    <h2>ZStack 云计算与虚拟化</h2>
+                    <p>为企业提供理想的 VMware 替代方案。ZStack 打造轻量敏捷、安全可靠且高可扩展的云基础设施，确保业务无损恢复并大幅降低总体拥有成本（TCO）。</p>
+                    
+                    <div class="feature-chips">
+                        <div class="chip"><h4>ZStack ZSphere</h4><span>强大的 vSphere 替代方案</span></div>
+                        <div class="chip" style="border-left-color: var(--primary-green);"><h4>ZStack AIOS</h4><span>新一代 GPU 池化与 AI 底座</span></div>
+                        <div class="chip"><h4>平滑迁移</h4><span>100% 业务场景覆盖</span></div>
+                        <div class="chip"><h4>降本增效</h4><span>TCO 最高可降低 50%</span></div>
+                    </div>
+                    <a href="../../zh/solutions/zstack/" class="btn btn-outline">探索 ZStack 全系列产品 &rarr;</a>
+                </div>
+                <div class="showcase-visuals">
+                    <img src="../../cdn/images/logo-zstack-banner.jpg" alt="ZStack 全球部署" class="visual-img large">
+                    <img src="../../cdn/images/australia.jpg" alt="ZStack 电信案例" class="visual-img">
+                    <img src="../../cdn/images/saudi-arabia.webp" alt="ZStack 智慧城市案例" class="visual-img">
+                </div>
+            </div>
+
+            <!-- 2. DTSTACK SOLUTIONS (REVERSE LAYOUT) -->
+            <div class="solution-showcase reverse">
+                <div class="showcase-content">
+                    <p style="color: #8b5cf6; font-weight: 600; margin-bottom: 10px; text-transform: uppercase;">数据与 AI 生产力</p>
+                    <h2>袋鼠云（DTStack）数据平台</h2>
+                    <p>打破数据孤岛，全面加速企业 AI 转型。袋鼠云（DTStack）提供业界领先的数据中台体系，面向空间智能、海量数据治理及多云环境下的安全数据共享需求。</p>
+                    
+                    <div class="feature-chips">
+                        <div class="chip" style="border-left-color: #8b5cf6;"><h4>多模态数据平台</h4><span>结构化与非结构化协同融合</span></div>
+                        <div class="chip"><h4>AIMetrics</h4><span>指标驱动的智能决策中枢</span></div>
+                        <div class="chip"><h4>AIWorks</h4><span>安全可扩展的智能体开发平台</span></div>
+                        <div class="chip"><h4>轻量级数据平台</h4><span>支持 StarRocks 等 MPP 引擎</span></div>
+                    </div>
+                    <a href="../../zh/solutions/data-platforms/" class="btn btn-outline">探索数据平台方案 &rarr;</a>
+                </div>
+                <div class="showcase-visuals">
+                    <img src="../../cdn/images/data-report.jpg" alt="数据业务全景" class="visual-img large">
+                    <img src="../../cdn/images/rack.jpg" alt="DTStack 架构" class="visual-img">
+                    <img src="../../cdn/images/finance-industry.jpg" alt="金融与先进制造" class="visual-img">
+                </div>
+            </div>
+
+            <!-- 3. IOC CENTER & CIM DIGITAL TWIN -->
+            <div class="solution-showcase">
+                <div class="showcase-content">
+                    <p style="color: var(--primary-green); font-weight: 600; margin-bottom: 10px; text-transform: uppercase;">智慧城市生态</p>
+                    <h2>IOC 智能运营中心 &amp; CIM 数字孪生</h2>
+                    <p>借助深圳市辰普森信息技术有限公司（CPS）打造的智能运营中心（IOC）重塑城市与企业运营模式。平台深度融合 BIM、GIS 与 AIoT，实现精细化 3D 可视化管理与 AI 驱动的指挥调度。</p>
+                    
+                    <div class="feature-chips">
+                        <div class="chip" style="border-left-color: var(--primary-green);"><h4>3D GIS 空间管理</h4><span>BIM/CIM 高精度数字孪生渲染</span></div>
+                        <div class="chip"><h4>AI 智能交互</h4><span>NLP 虚拟数字人语音交互控制</span></div>
+                        <div class="chip"><h4>IoT 物联平台</h4><span>海量设备实时数据采集汇聚</span></div>
+                        <div class="chip"><h4>全场景应用</h4><span>智慧出行、智慧工地、低碳 ESG</span></div>
+                    </div>
+                    <a href="../../zh/solutions/ioc-center/" class="btn btn-outline">探索 IOC 运营平台 &rarr;</a>
+                </div>
+                <div class="showcase-visuals">
+                    <img src="../../cdn/images/dashboard-ioc-center.png" alt="IOC 指挥大屏" class="visual-img large">
+                    <img src="../../cdn/images/smart-city.jpg" alt="智慧城市交通" class="visual-img">
+                    <img src="../../cdn/images/kexing-science-park.jpg" alt="科兴科学园运营" class="visual-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUTION PARTNERS (CAROUSEL) -->
+        <section class="section-container partners-section" id="solution-partners">
+            <div class="content-relative">
+                <h2 class="section-title" style="text-align: center;">生态解决方案伙伴</h2>
+                <div class="partners-track-wrapper">
+                    <div class="partners-track" id="partnersTrack">
+                        <!-- Bản Gốc (Original Set) -->
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/byteplus.png" alt="Byte Plus" ></div><div class="partner-name">Byte Plus</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/chenpushen.png" alt="CPS Company"></div><div class="partner-name">CPS Company</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/dtstack.png" alt="DTStack"></div><div class="partner-name">DTStack</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/kodcloud.png" alt="KodCloud"></div><div class="partner-name">KodCloud</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/nanjingpanda.png" alt="Nanjing Panda"></div><div class="partner-name">Nanjing Panda</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/sensordata.png" alt="Sensor Data"></div><div class="partner-name">Sensor Data</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/ucloud.png" alt="UCloud"></div><div class="partner-name">UCloud</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/unv.png" alt="Uniview"></div><div class="partner-name">Uniview</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/zstack.png" alt="ZStack"></div><div class="partner-name">ZStack</div></div>
+
+                        <!-- Bản Sao (Duplicated Set) để Carousel chạy vòng lặp mượt mà -->
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/byteplus.png" alt="Byte Plus" ></div><div class="partner-name">Byte Plus</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/chenpushen.png" alt="CPS Company"></div><div class="partner-name">CPS Company</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/dtstack.png" alt="DTStack"></div><div class="partner-name">DTStack</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/kodcloud.png" alt="KodCloud"></div><div class="partner-name">KodCloud</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/nanjingpanda.png" alt="Nanjing Panda"></div><div class="partner-name">Nanjing Panda</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/sensordata.png" alt="Sensor Data"></div><div class="partner-name">Sensor Data</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/ucloud.png" alt="UCloud"></div><div class="partner-name">UCloud</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/unv.png" alt="Uniview"></div><div class="partner-name">Uniview</div></div>
+                        <div class="partner-item"><div class="partner-logo"><img src="../../cdn/images/zstack.png" alt="ZStack"></div><div class="partner-name">ZStack</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CONNECT & FOOTER PLACEHOLDERS -->
+    <div id="connect-placeholder"></div>
+    <div id="footer-placeholder"></div>
+
+    <script src="../../common/main.js?v=20261214zh"></script>
+
+    <!-- JAVASCRIPT XỬ LÝ DỪNG CAROUSEL TRÊN ĐIỆN THOẠI -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('partnersTrack');
+            if (!track) return;
+
+            const NORMAL_SPEED = 1;        // Tốc độ trượt bình thường (Pixel / Khung hình)
+            const ACCELERATION = 0.02;     // Gia tốc (Số càng nhỏ, tăng tốc càng từ từ và êm ái)
+            const RESUME_DELAY = 1000;     // Độ trễ 1 giây (1000ms) trước khi chạy lại
+
+            let currentX = 0;
+            let isDragging = false;
+            let startX = 0;
+            let isHovered = false;
+            let isPaused = false;
+            let currentSpeed = NORMAL_SPEED;
+            let resumeTimeout = null;
+
+            track.addEventListener('dragstart', (e) => e.preventDefault());
+
+            // --- ĐỘNG CƠ RENDER (CHẠY 60 FPS) ---
+            function animate() {
+                if (!isPaused && !isDragging && !isHovered) {
+                    if (currentSpeed < NORMAL_SPEED) {
+                        currentSpeed += ACCELERATION;
+                        if (currentSpeed > NORMAL_SPEED) currentSpeed = NORMAL_SPEED;
+                    }
+                } else {
+                    currentSpeed = 0;
+                }
+
+                if (!isDragging) {
+                    currentX -= currentSpeed;
+                }
+
+                const halfWidth = track.scrollWidth / 2;
+                
+                while (currentX <= -halfWidth) {
+                    currentX += halfWidth;
+                }
+                while (currentX > 0) {
+                    currentX -= halfWidth;
+                }
+
+                track.style.transform = `translateX(${currentX}px)`;
+                requestAnimationFrame(animate);
+            }
+
+            requestAnimationFrame(animate);
+
+            // --- HÀM XỬ LÝ ĐỘ TRỄ TRƯỚC KHI TĂNG TỐC ---
+            function scheduleResume() {
+                clearTimeout(resumeTimeout);
+                isPaused = true;
+                resumeTimeout = setTimeout(() => {
+                    if (!isHovered && !isDragging) {
+                        isPaused = false;
+                        currentSpeed = 0;
+                    }
+                }, RESUME_DELAY);
+            }
+
+            // --- XỬ LÝ SỰ KIỆN KÉO THẢ (DRAG & DROP) ---
+            function startDrag(e) {
+                isDragging = true;
+                isPaused = true;
+                currentSpeed = 0;
+                clearTimeout(resumeTimeout);
+                startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+            }
+
+            function moveDrag(e) {
+                if (!isDragging) return;
+                const x = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+                const walk = x - startX;
+                currentX += walk;
+                startX = x;
+            }
+
+            function endDrag() {
+                if (!isDragging) return;
+                isDragging = false;
+                scheduleResume();
+            }
+
+            track.addEventListener('mousedown', startDrag);
+            window.addEventListener('mousemove', moveDrag);
+            window.addEventListener('mouseup', endDrag);
+
+            track.addEventListener('mouseenter', () => {
+                isHovered = true;
+                isPaused = true;
+                currentSpeed = 0;
+                clearTimeout(resumeTimeout);
+            });
+
+            track.addEventListener('mouseleave', () => {
+                isHovered = false;
+                if (!isDragging) scheduleResume();
+            });
+
+            track.addEventListener('touchstart', startDrag, { passive: true });
+            window.addEventListener('touchmove', moveDrag, { passive: true });
+            window.addEventListener('touchend', endDrag);
+        });
+    </script>
+</body>
+</html>

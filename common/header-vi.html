@@ -4,10 +4,17 @@
     </div>
     <input type="checkbox" id="menu-toggle" hidden>
     <div class="mobile-actions">
-        <span class="lang-switcher" aria-label="Chuyển đổi ngôn ngữ">
-            <a href="#" class="lang-link" data-lang="en">EN</a>
-            <a href="#" class="lang-link active" data-lang="vi">VN</a>
-        </span>
+        <div class="lang-dropdown">
+            <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ">
+                <span class="lang-current">VI</span>
+                <span class="lang-arrow">▾</span>
+            </button>
+            <ul class="lang-menu" role="menu">
+                <li role="none"><a href="#" class="lang-link" data-lang="en" role="menuitem">EN</a></li>
+                <li role="none"><a href="#" class="lang-link active" data-lang="vi" role="menuitem">VI</a></li>
+                <li role="none"><a href="#" class="lang-link" data-lang="zh" role="menuitem">简体中文</a></li>
+            </ul>
+        </div>
         <label for="menu-toggle" class="mobile-menu-btn" style="color: white; font-size: 1.8rem; cursor: pointer; display: none;">☰</label>
     </div>
     <nav class="main-nav">
@@ -29,9 +36,16 @@
     <div class="contact-info">
         <span>(+84) 904 018 589</span>
         <span style="color: var(--text-muted);">|</span>
-        <span class="lang-switcher" aria-label="Chuyển đổi ngôn ngữ">
-            <a href="#" class="lang-link" data-lang="en">EN</a>
-            <a href="#" class="lang-link active" data-lang="vi">VN</a>
-        </span>
+        <div class="lang-dropdown">
+            <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ">
+                <span class="lang-current">VI</span>
+                <span class="lang-arrow">▾</span>
+            </button>
+            <ul class="lang-menu" role="menu">
+                <li role="none"><a href="#" class="lang-link" data-lang="en" role="menuitem">EN</a></li>
+                <li role="none"><a href="#" class="lang-link active" data-lang="vi" role="menuitem">VI</a></li>
+                <li role="none"><a href="#" class="lang-link" data-lang="zh" role="menuitem">简体中文</a></li>
+            </ul>
+        </div>
     </div>
 </header>
